@@ -13,8 +13,8 @@ namespace Simulator.Database.Services
     {
         IEnumerable<Vehicle> List(int page, int count);
         Vehicle Get(long id);
-        long Add(Vehicle map);
-        int Update(Vehicle map);
+        long Add(Vehicle vehicle);
+        int Update(Vehicle vehicle);
         int Delete(long id);
     }
 }
