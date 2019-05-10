@@ -254,7 +254,6 @@ namespace Simulator.Tests.Web
             Assert.AreEqual(expected.Id, map.Id);
             Assert.AreEqual(expected.Name, map.Name);
             Assert.AreEqual(expected.Status, map.Status);
-            Assert.AreEqual(expected.LocalPath, map.LocalPath);
             Assert.AreEqual(expected.Url, map.Url);
 
             Mock.Verify(srv => srv.Open(), Times.Once);
@@ -405,7 +404,6 @@ namespace Simulator.Tests.Web
                 Assert.AreEqual(request.url, map.Url);
                 Assert.AreEqual("Valid", map.Status);
                 // TODO: test map.PreviewUrl
-                // TODO: test map.LocalPath
 
                 Mock.Verify(srv => srv.Open(), Times.Once);
                 Mock.Verify(srv => srv.Close(), Times.Once);
@@ -671,7 +669,6 @@ namespace Simulator.Tests.Web
                 Assert.AreEqual(request.name, map.Name);
                 Assert.AreEqual(request.url, map.Url);
                 Assert.AreEqual(existing.Status, map.Status);
-                Assert.AreEqual(existing.LocalPath, map.LocalPath);
                 // TODO: test map.PreviewUrl
 
                 Mock.Verify(srv => srv.Open(), Times.Once);
@@ -754,13 +751,14 @@ namespace Simulator.Tests.Web
         }
 
         [Test]
-        public void TestMapDelete()
+        public void TestDelete()
         {
             long id = 12345;
 
             Mock.Reset();
             Mock.Setup(srv => srv.Open());
             Mock.Setup(srv => srv.Close());
+            Mock.Setup(srv => srv.Get(id)).Returns(new Map() { LocalPath = "some path" });
             Mock.Setup(srv => srv.Delete(id)).Returns(1);
 
             var result = Browser.Delete($"/maps/{id}").Result;
@@ -770,19 +768,20 @@ namespace Simulator.Tests.Web
 
             Mock.Verify(srv => srv.Open(), Times.Once);
             Mock.Verify(srv => srv.Close(), Times.Once);
+            Mock.Verify(srv => srv.Get(id), Times.Once);
             Mock.Verify(srv => srv.Delete(id), Times.Once);
             Mock.VerifyNoOtherCalls();
         }
 
         [Test]
-        public void TestMapDeleteMissingId()
+        public void TestDeleteMissingId()
         {
             long id = 12345;
 
             Mock.Reset();
             Mock.Setup(srv => srv.Open());
             Mock.Setup(srv => srv.Close());
-            Mock.Setup(srv => srv.Delete(It.IsAny<long>())).Returns(0);
+            Mock.Setup(srv => srv.Get(id)).Throws<IndexOutOfRangeException>();
 
             var result = Browser.Delete($"/maps/{id}").Result;
 
@@ -791,18 +790,19 @@ namespace Simulator.Tests.Web
 
             Mock.Verify(srv => srv.Open(), Times.Once);
             Mock.Verify(srv => srv.Close(), Times.Once);
-            Mock.Verify(srv => srv.Delete(id), Times.Once);
+            Mock.Verify(srv => srv.Get(id), Times.Once);
             Mock.VerifyNoOtherCalls();
         }
 
         [Test]
-        public void TestMapDeleteMultipleId()
+        public void TestDeleteMultipleId()
         {
             long id = 12345;
 
             Mock.Reset();
             Mock.Setup(srv => srv.Open());
             Mock.Setup(srv => srv.Close());
+            Mock.Setup(srv => srv.Get(id)).Returns(new Map() { LocalPath = "some path" });
             Mock.Setup(srv => srv.Delete(It.IsAny<long>())).Returns(2);
 
             LogAssert.Expect(LogType.Exception, new Regex("^Exception: More than one map has id"));
@@ -813,6 +813,7 @@ namespace Simulator.Tests.Web
 
             Mock.Verify(srv => srv.Open(), Times.Once);
             Mock.Verify(srv => srv.Close(), Times.Once);
+            Mock.Verify(srv => srv.Get(id), Times.Once);
             Mock.Verify(srv => srv.Delete(id), Times.Once);
             Mock.VerifyNoOtherCalls();
         }
