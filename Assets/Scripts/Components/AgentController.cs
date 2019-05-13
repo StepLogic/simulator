@@ -9,7 +9,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class AgentController : MonoBehaviour
+public abstract class AgentController : MonoBehaviour
 {
-    //
+    public abstract void ResetPosition();
+    public abstract void ResetSavedPosition(Vector3 pos, Quaternion rot);
 }
