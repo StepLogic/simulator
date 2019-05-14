@@ -309,7 +309,7 @@ namespace Simulator.Tests.Web
             {
                 Id = id,
                 Name = "ClusterName",
-                Ips = "LocalHost, 127.0.0.1",
+                Ips = "LocalHost,127.0.0.1",
             };
 
             Mock.Reset();
