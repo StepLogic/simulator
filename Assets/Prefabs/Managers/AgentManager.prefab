@@ -43,3 +43,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc37396d3577274409742e860764e408, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  devAgentPrefab: {fileID: 5430565606138271254, guid: 8da29a701d0c39a41b19a0d35b9af9de,
+    type: 3}
