@@ -17,6 +17,5 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         menuHolder?.SetActive(false);
-        Debug.Log("Init UI Manager");
     }
 }
