@@ -88,7 +88,7 @@ namespace Simulator.Sensors
                 CommandBufferPool.Release(cmd);
 
                 var sorting = new SortingSettings(camera);
-                var drawing = new DrawingSettings(new ShaderTagId("SemanticPass"), sorting);
+                var drawing = new DrawingSettings(new ShaderTagId("SimulatorSemanticPass"), sorting);
                 var filter = new FilteringSettings(RenderQueueRange.all);
 
                 context.DrawRenderers(cull, ref drawing, ref filter);
