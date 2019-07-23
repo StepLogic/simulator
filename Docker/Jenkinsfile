@@ -5,7 +5,7 @@ pipeline {
   agent {
     node {
       label "unity3d"
-      customWorkspace "/jenkins/home/workspace/simulator"
+      customWorkspace "/home/jenkins/workspace/simulator"
     }
   }
 
