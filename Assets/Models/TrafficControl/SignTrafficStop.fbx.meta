@@ -8,7 +8,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: SignTrafficStop
-    second: {fileID: 2100000, guid: b7355bf960d3589438fe6b35c0b6ca60, type: 2}
+    second: {fileID: 2100000, guid: 1d2cf66c2919ebd89911d6b4f97f263c, type: 2}
   materials:
     importMaterials: 1
     materialName: 0
