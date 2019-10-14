@@ -22,6 +22,8 @@ namespace Simulator.Sensors
 
         public float SteerInput { get; private set; } = 0f;
         public float AccelInput { get; private set; } = 0f;
+        public float BrakeInput { get; private set; } = 0f;
+
         private Vector2 keyboardInput = Vector2.zero;
 
         AgentController AgentController;
@@ -45,19 +47,19 @@ namespace Simulator.Sensors
             }
             else
             {
-                controls.Vehicle.Direction.started += DirectionStarted;
-                controls.Vehicle.Direction.performed += DirectionPerformed;
-                controls.Vehicle.Direction.canceled += DirectionCanceled;
-                controls.Vehicle.ShiftFirst.performed += ShiftFirstPerformed;
-                controls.Vehicle.ShiftReverse.performed += ShiftReversePerformed;
-                controls.Vehicle.ParkingBrake.performed += ParkingBrakePerformed;
-                controls.Vehicle.Ignition.performed += IgnitionPerformed;
-                controls.Vehicle.HeadLights.performed += HeadLightsPerformed;
-                controls.Vehicle.IndicatorLeft.performed += IndicatorLeftPerformed;
-                controls.Vehicle.IndicatorRight.performed += IndicatorRightPerformed;
-                controls.Vehicle.IndicatorHazard.performed += IndicatorHazardPerformed;
-                controls.Vehicle.FogLights.performed += FogLightsPerformed;
-                controls.Vehicle.InteriorLight.performed += InteriorLightPerformed;
+                controls.VehicleKeyboard.Direction.started += DirectionStarted;
+                controls.VehicleKeyboard.Direction.performed += DirectionPerformed;
+                controls.VehicleKeyboard.Direction.canceled += DirectionCanceled;
+                controls.VehicleKeyboard.ShiftFirst.performed += ShiftFirstPerformed;
+                controls.VehicleKeyboard.ShiftReverse.performed += ShiftReversePerformed;
+                controls.VehicleKeyboard.ParkingBrake.performed += ParkingBrakePerformed;
+                controls.VehicleKeyboard.Ignition.performed += IgnitionPerformed;
+                controls.VehicleKeyboard.HeadLights.performed += HeadLightsPerformed;
+                controls.VehicleKeyboard.IndicatorLeft.performed += IndicatorLeftPerformed;
+                controls.VehicleKeyboard.IndicatorRight.performed += IndicatorRightPerformed;
+                controls.VehicleKeyboard.IndicatorHazard.performed += IndicatorHazardPerformed;
+                controls.VehicleKeyboard.FogLights.performed += FogLightsPerformed;
+                controls.VehicleKeyboard.InteriorLight.performed += InteriorLightPerformed;
             }
         }
         
@@ -167,19 +169,19 @@ namespace Simulator.Sensors
             }
             else
             {
-                controls.Vehicle.Direction.started -= DirectionStarted;
-                controls.Vehicle.Direction.performed -= DirectionPerformed;
-                controls.Vehicle.Direction.canceled -= DirectionCanceled;
-                controls.Vehicle.ShiftFirst.performed -= ShiftFirstPerformed;
-                controls.Vehicle.ShiftReverse.performed -= ShiftReversePerformed;
-                controls.Vehicle.ParkingBrake.performed -= ParkingBrakePerformed;
-                controls.Vehicle.Ignition.performed -= IgnitionPerformed;
-                controls.Vehicle.HeadLights.performed -= HeadLightsPerformed;
-                controls.Vehicle.IndicatorLeft.performed -= IndicatorLeftPerformed;
-                controls.Vehicle.IndicatorRight.performed -= IndicatorRightPerformed;
-                controls.Vehicle.IndicatorHazard.performed -= IndicatorHazardPerformed;
-                controls.Vehicle.FogLights.performed -= FogLightsPerformed;
-                controls.Vehicle.InteriorLight.performed -= InteriorLightPerformed;
+                controls.VehicleKeyboard.Direction.started -= DirectionStarted;
+                controls.VehicleKeyboard.Direction.performed -= DirectionPerformed;
+                controls.VehicleKeyboard.Direction.canceled -= DirectionCanceled;
+                controls.VehicleKeyboard.ShiftFirst.performed -= ShiftFirstPerformed;
+                controls.VehicleKeyboard.ShiftReverse.performed -= ShiftReversePerformed;
+                controls.VehicleKeyboard.ParkingBrake.performed -= ParkingBrakePerformed;
+                controls.VehicleKeyboard.Ignition.performed -= IgnitionPerformed;
+                controls.VehicleKeyboard.HeadLights.performed -= HeadLightsPerformed;
+                controls.VehicleKeyboard.IndicatorLeft.performed -= IndicatorLeftPerformed;
+                controls.VehicleKeyboard.IndicatorRight.performed -= IndicatorRightPerformed;
+                controls.VehicleKeyboard.IndicatorHazard.performed -= IndicatorHazardPerformed;
+                controls.VehicleKeyboard.FogLights.performed -= FogLightsPerformed;
+                controls.VehicleKeyboard.InteriorLight.performed -= InteriorLightPerformed;
             }
         }
 
