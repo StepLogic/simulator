@@ -26,6 +26,8 @@ namespace Simulator.Editor.PointCloud
         SerializedProperty DebugSolidPullPush;
         SerializedProperty DebugSolidFixedLevel;
         SerializedProperty DebugSolidMetric;
+        SerializedProperty DebugSolidMetric2;
+        SerializedProperty DebugSolidPullParam;
         SerializedProperty DebugSolidAlwaysFillDistance;
 
         void OnEnable()
@@ -44,6 +46,8 @@ namespace Simulator.Editor.PointCloud
             DebugSolidPullPush = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidPullPush));
             DebugSolidFixedLevel = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidFixedLevel));
             DebugSolidMetric = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidMetric));
+            DebugSolidMetric2 = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidMetric2));
+            DebugSolidPullParam = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidPullParam));
             DebugSolidAlwaysFillDistance = serializedObject.FindProperty(nameof(PointCloudRenderer.DebugSolidAlwaysFillDistance));
         }
 
@@ -77,6 +81,8 @@ namespace Simulator.Editor.PointCloud
                 EditorGUILayout.PropertyField(DebugSolidPullPush);
                 EditorGUILayout.PropertyField(DebugSolidFixedLevel);
                 EditorGUILayout.PropertyField(DebugSolidMetric);
+                EditorGUILayout.PropertyField(DebugSolidMetric2);
+                EditorGUILayout.PropertyField(DebugSolidPullParam);
                 EditorGUILayout.PropertyField(DebugSolidAlwaysFillDistance);
             }
 
