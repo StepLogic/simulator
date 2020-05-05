@@ -33,11 +33,12 @@ namespace Simulator.Api.Commands
 
                 if (follow)
                 {
-                    npc.SetFollowClosestLane(maxSpeed, isLaneChange);
+                    var laneFollow = npc.SetBehaviour<NPCLaneFollowBehaviour>();
+                    laneFollow.SetFollowClosestLane(maxSpeed, isLaneChange);
                 }
                 else
                 {
-                    npc.SetManualControl();
+                    npc.SetBehaviour<NPCManualBehaviour>();
                 }
 
                 api.SendResult(this);
