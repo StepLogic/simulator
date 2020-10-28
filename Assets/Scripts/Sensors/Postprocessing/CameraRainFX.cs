@@ -15,17 +15,19 @@ namespace Simulator.Sensors.Postprocessing
     public class CameraRainFX : PostProcessPass<Rain>
     {
         private const string ShaderName = "Hidden/Shader/CameraRainFX";
-
         private Material material;
-
         protected override bool IsActive => material != null;
 
         protected override void DoSetup()
         {
             if (Shader.Find(ShaderName) != null)
+            {
                 material = new Material(Shader.Find(ShaderName));
+            }
             else
+            {
                 Debug.LogError($"Unable to find shader {ShaderName}. Post Process Volume {nameof(CameraRainFX)} is unable to load.");
+            }
         }
 
         protected override void DoCleanup()
