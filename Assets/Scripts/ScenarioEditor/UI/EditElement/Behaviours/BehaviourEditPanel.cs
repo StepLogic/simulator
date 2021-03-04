@@ -33,6 +33,11 @@ namespace Simulator.ScenarioEditor.UI.EditElement.Behaviours
         /// Currently edited scenario agent reference
         /// </summary>
         protected ScenarioAgent selectedAgent;
+
+        /// <summary>
+        /// Currently edited behaviours extensions
+        /// </summary>
+        protected AgentBehaviour behaviourExtension;
         
         /// <summary>
         /// Behaviour name that can be edited with this panel
@@ -68,16 +73,17 @@ namespace Simulator.ScenarioEditor.UI.EditElement.Behaviours
         private void OnSelectedOtherElement(ScenarioElement selectedElement)
         {
             //Detach from current agent events
-            if (selectedAgent != null)
-                selectedAgent.BehaviourChanged -= SelectedAgentOnBehaviourChanged;
+            if (behaviourExtension != null)
+                behaviourExtension.BehaviourChanged -= SelectedAgentOnBehaviourChanged;
 
             selectedAgent = selectedElement as ScenarioAgent;
+            behaviourExtension = selectedAgent == null ? null : selectedAgent.GetExtension<AgentBehaviour>();
             //Attach to selected agent events
-            if (selectedAgent != null)
+            if (behaviourExtension != null)
             {
-                selectedAgent.BehaviourChanged += SelectedAgentOnBehaviourChanged;
+                behaviourExtension.BehaviourChanged += SelectedAgentOnBehaviourChanged;
             }
-            SelectedAgentOnBehaviourChanged(selectedAgent == null ? "" : selectedAgent.Behaviour);
+            SelectedAgentOnBehaviourChanged(behaviourExtension == null ? "" : behaviourExtension.Behaviour);
         }
 
         /// <summary>
