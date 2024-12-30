@@ -45,7 +45,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   PostProcessingVolumePrefab: {fileID: 2394428975082883579, guid: 411d60fab451be34d83fa8d9f355bf27,
     type: 3}
-  CurrentTimeOfDay: 12
+  CurrentTimeOfDay: 4.8
   CurrentTimeOfDayCycle: 0
   SunGO: {fileID: 5489468262300979065, guid: b06b1e4ae1fc6af418eb69d11ed9c664, type: 3}
   MoonGO: {fileID: 6842651896552845496, guid: 0c39e739af3bbeb4693cdc34600a5823, type: 3}

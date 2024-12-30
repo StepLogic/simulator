@@ -256,7 +256,7 @@ namespace Simulator
             Instance = this;
 
             RenderLimiter.RenderLimitEnabled();
-
+            Debug.Log($"Edit Loader '{EditorLoader}'");
             if (!EditorLoader)
             {
                 LoaderScene = SceneManager.GetActiveScene().name;
@@ -275,7 +275,8 @@ namespace Simulator
                 {
                     devSim = new SimulationData();
                 }
-
+                Debug.Log(Newtonsoft.Json.JsonConvert.DeserializeObject<SimulationData>(devSettings.developerSimulationJson));
+                Debug.Log(devSim);
                 StartSimulation(devSim);
 #endif
             }
@@ -307,6 +308,8 @@ namespace Simulator
 
         public async void StartSimulation(SimulationData simData)
         {
+            Debug.Log("Starting Simulation");
+            Debug.Log(simData);
             CloudAPI API = null;
             if (Instance.Status != SimulatorStatus.Idle)
             {
@@ -344,6 +347,8 @@ namespace Simulator
 #endif
                 currentSimulation = simData;
                 reportStatus(SimulatorStatus.Loading);
+                Debug.Log("Network Initizlize");
+                Debug.Log(simData.Vehicles);
                 Network.Initialize(Config.SimID, simData.Cluster, NetworkSettings);
 
                 var downloads = new List<Task>();
@@ -491,14 +496,23 @@ namespace Simulator
             }
             catch (Exception ex)
             {
-                Debug.Log($"Failed to start '{simData.Name}' simulation");
+                Debug.Log($"Failed to start {simData.Name}  simulation");
+                Debug.Log(simData);
                 Debug.LogException(ex);
                 reportStatus(SimulatorStatus.Error, ex.Message);
 
                 if (SceneManager.GetActiveScene().name != Instance.LoaderScene)
                 {
                     reportStatus(SimulatorStatus.Stopping);
-                    SceneManager.LoadScene(Instance.LoaderScene);
+#if UNITY_EDITOR
+    Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
+    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+#else
+    Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
+    SceneManager.LoadScene(Instance.LoaderScene);
+#endif
+                    // Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
+                    // SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                     reportStatus(SimulatorStatus.Idle);
                 }
             }
