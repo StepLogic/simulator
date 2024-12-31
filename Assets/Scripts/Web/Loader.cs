@@ -27,10 +27,12 @@ using Simulator.Web;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VirtualFileSystem;
-
+// using Simulator.S
 namespace Simulator
 {
+    using System.Collections;
     using System.Reflection;
+    using Newtonsoft.Json.Linq;
     using UnityEditor;
 
     public class AgentConfig
@@ -161,11 +163,13 @@ namespace Simulator
         {
             get { return currentSimulation; }
         }
-
+        // public StaticA
         ConcurrentQueue<Action> Actions = new ConcurrentQueue<Action>();
         public string LoaderScene { get; private set; }
 
         public SimulationConfig SimConfig;
+
+        public Hashtable GUIDTable;
 
         private TestCaseProcessManager TCManager;
 
@@ -247,7 +251,7 @@ namespace Simulator
             stopWatch.Start();
             var info = Resources.Load<BuildInfo>("BuildInfo");
             Application.wantsToQuit += CleanupOnExit;
-
+            //TODO add definition of static assets table here
             if (Instance != null)
             {
                 Destroy(gameObject);
@@ -267,6 +271,7 @@ namespace Simulator
 #if UNITY_EDITOR
                 SimulationData devSim;
                 var devSettings = (Simulator.Editor.DevelopmentSettingsAsset)UnityEditor.AssetDatabase.LoadAssetAtPath("Assets/Resources/Editor/DeveloperSettings.asset", typeof(Simulator.Editor.DevelopmentSettingsAsset));
+                
                 if (devSettings != null && devSettings.developerSimulationJson != null)
                 {
                     devSim = Newtonsoft.Json.JsonConvert.DeserializeObject<SimulationData>(devSettings.developerSimulationJson);
@@ -306,7 +311,7 @@ namespace Simulator
             }
         }
 
-        public async void StartSimulation(SimulationData simData)
+       public async void StartSimulation(SimulationData simData)
         {
             Debug.Log("Starting Simulation");
             Debug.Log(simData);
@@ -336,12 +341,12 @@ namespace Simulator
                     var streamReader = await API.EnsureConnectSuccess();
                     EditorApplication.playModeStateChanged += (PlayModeStateChange state) =>
                     {
-                        if (state == PlayModeStateChange.ExitingPlayMode)
-                        {
-                            streamReader.Close();
-                            streamReader.Dispose();
-                            API.Disconnect();
-                        }
+                        // if (state == PlayModeStateChange.ExitingPlayMode)
+                        // {
+                        //     streamReader.Close();
+                        //     streamReader.Dispose();
+                        //     API.Disconnect();
+                        // }
                     };
                 }
 #endif
@@ -349,26 +354,31 @@ namespace Simulator
                 reportStatus(SimulatorStatus.Loading);
                 Debug.Log("Network Initizlize");
                 Debug.Log(simData.Vehicles);
-                Network.Initialize(Config.SimID, simData.Cluster, NetworkSettings);
+                // Network.Initialize(Config.SimID, simData.Cluster, NetworkSettings);
 
                 var downloads = new List<Task>();
                 if (simData.ApiOnly == false)
                 {
                     if (simData.Map != null)
                     {
-                        var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Environment, simData.Map.AssetGuid, simData.Map.Name);
-                        downloads.Add(task);
-                        assetDownloads.TryAdd(task, simData.Map.AssetGuid);
+                        // var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Environment, simData.Map.AssetGuid, simData.Map.Name);
+                        // downloads.Add(task);
+                        // assetDownloads.TryAdd(task, simData.Map.AssetGuid);
+                        Debug.Log("Map not found");
+                       
                     }
 
                     foreach (var vehicle in simData.Vehicles.Where(v => !v.Id.EndsWith(".prefab")).Select(v => v.AssetGuid).Distinct())
                     {
-                        var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicle, simData.Vehicles.First(v => v.AssetGuid == vehicle).Name);
-                        downloads.Add(task);
-                        assetDownloads.TryAdd(task, vehicle);
+                        // var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicle, simData.Vehicles.First(v => v.AssetGuid == vehicle).Name);
+                        // downloads.Add(task);
+                        // assetDownloads.TryAdd(task, vehicle);
+                        Debug.Log("Vehicle Not foud");
                     }
 
                     List<string> bridgeGUIDs = new List<string>();
+;
+                    // Debug.Log(pluginsGUIDArray);
                     foreach (var vehicle in simData.Vehicles.Where(v => v.Bridge != null))
                     {
 #if UNITY_EDITOR
@@ -376,10 +386,14 @@ namespace Simulator
                         if (string.IsNullOrEmpty(vehicle.Bridge.AssetGuid))
                         {
                             Debug.Log("missing assetguid on bridge, looking up by id " + vehicle.Bridge.Id);
+ 
+
                             var bridge = await API.GetByIdOrName<PluginDetailData>(vehicle.Bridge.Id);
+                            // var bridge=GetByIdOrName(pluginsGUIDArray,vehicle.Bridge.Id,true);
+                            Debug.Log(bridge);
                             if (bridge != null)
                             {
-                                vehicle.Bridge.AssetGuid = bridge.AssetGuid;
+                                // vehicle.Bridge.AssetGuid = bridge.AssetGuid;
                             }
                             else
                             {
@@ -391,9 +405,9 @@ namespace Simulator
                         {
                             Debug.Log($"adding bridge for vehicle {vehicle.Name}: {vehicle.Bridge.AssetGuid}");
                             bridgeGUIDs.Add(vehicle.Bridge.AssetGuid);
-                            var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Bridge, vehicle.Bridge.AssetGuid, vehicle.Bridge.Name);
-                            downloads.Add(task);
-                            assetDownloads.TryAdd(task, vehicle.Bridge.AssetGuid);
+                            // var task = DownloadManager.GetAsset(BundleConfig.BundleTypes.Bridge, vehicle.Bridge.AssetGuid, vehicle.Bridge.Name);
+                            // downloads.Add(task);
+                            // assetDownloads.TryAdd(task, vehicle.Bridge.AssetGuid);
                         }
                     }
 
@@ -410,21 +424,37 @@ namespace Simulator
                             }
                             // WISE stopped sending us assetGuids when in edit mode (no simId),
                             // so we have to look up while in play mode.
+
+                                // Debug.Log((string)bridge["AssetGuid"]);
                             if (plugin.Plugin.AssetGuid == null)
                             {
-                                var detail = await API.GetByIdOrName<PluginDetailData>(plugin.Plugin.Id);
-                                plugin.Plugin.AssetGuid = detail.AssetGuid;
+                                // var detail = await API.GetByIdOrName<PluginDetailData>(plugin.Plugin.Id);
+                                // var results=GetByIdOrName(pluginsGUIDArray,plugin.Plugin.Id,true);
+                                // Debug.Log(results);
+                                // Debug.Log(plugin.Plugin.Id);
+                                // if(results!=null){
+                                //     plugin.Plugin.AssetGuid = (string)results["data"]["assetGuid"];
+                                // }
+                                // else{
+                                //     plugin.Plugin.AssetGuid =null
+                                // }
+                                // // bridge=SearchKey(pluginsGUIDArray,plugin.Plugin.Id,true)
+                                // Debug.Log(bridge);
+
                             }
 #endif
+                            // condition if sensor is not found == download
                             if (plugin.Plugin.AssetGuid != null
                                 && sensorsToDownload.FirstOrDefault(s => s.Plugin.AssetGuid == plugin.Plugin.AssetGuid) == null
                             )
                             {
-                                sensorsToDownload.Add(plugin);
+                                // sensorsToDownload.Add(plugin);
+                                Debug.Log("Sensor Not Found");
+                                // Debug.Log(mapsGUIDArray);
                             }
                         }
                     }
-
+                    // TODO : Find ways to load Sensors - Should be static for now? all assets should be in asset bundles
                     foreach (var sensor in sensorsToDownload)
                     {
                         var pluginTask = DownloadManager.GetAsset(BundleConfig.BundleTypes.Sensor, sensor.Plugin.AssetGuid, sensor.Name);
@@ -438,12 +468,12 @@ namespace Simulator
                     ConnectionUI.instance.SetLinkingButtonActive(false);
                     ConnectionUI.instance.SetVSEButtonActive(false);
                 }
-
-                await Task.WhenAll(downloads);
-                foreach (var download in downloads)
-                {
-                    assetDownloads.TryRemove(download, out _);
-                }
+                // TODO : also assets downloads
+                // await Task.WhenAll(downloads);
+                // foreach (var download in downloads)
+                // {
+                //     assetDownloads.TryRemove(download, out _);
+                // }
 
                 if (simData.Vehicles != null)
                 {
@@ -484,15 +514,15 @@ namespace Simulator
                     Debug.Log("Simulation stop requested before simulation started.");
                     return;
                 }
-
-                if (!Network.IsClusterSimulation)
-                {
+                Debug.Log(Network.IsClusterSimulation);
+                // if (!Network.IsClusterSimulation)
+                // {
                     StartAsync(simData);
-                }
-                else
-                {
-                    Network.SetSimulationData(simData);
-                }
+                // }
+                // else
+                // {
+                //     Network.SetSimulationData(simData);
+                // }
             }
             catch (Exception ex)
             {
@@ -504,13 +534,13 @@ namespace Simulator
                 if (SceneManager.GetActiveScene().name != Instance.LoaderScene)
                 {
                     reportStatus(SimulatorStatus.Stopping);
-#if UNITY_EDITOR
-    Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
-    SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-#else
-    Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
-    SceneManager.LoadScene(Instance.LoaderScene);
-#endif
+                    #if UNITY_EDITOR
+                        // Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
+                        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                    #else
+                        // Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
+                        SceneManager.LoadScene(Instance.LoaderScene);
+                    #endif
                     // Debug.Log($"Loading LoaderScene '{SceneManager.GetActiveScene().name}' simulation");
                     // SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                     reportStatus(SimulatorStatus.Idle);
