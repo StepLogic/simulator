@@ -92,11 +92,12 @@ namespace Simulator.Web
         private static void Initialize()
         {
             Root = Path.Combine(Application.dataPath, "..");
+            //TODO : Modify Persistance path to point to user provide assets
+            Debug.Log(Root);
             PersistentDataPath = Application.persistentDataPath;
+            Debug.Log(PersistentDataPath);
             PersistentDataPath += "-" + CloudAPI.GetInfo().version;
-
             AssetService = new AssetService();
-
             ParseConfigFile();
             if (!Application.isEditor)
             {
