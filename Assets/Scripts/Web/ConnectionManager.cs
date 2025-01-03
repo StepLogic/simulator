@@ -24,6 +24,8 @@ using UnityEngine;
 using Simulator.Utilities;
 using System.Text.RegularExpressions;
 using static Simulator.BundleConfig;
+using Simulator.StaticAssets;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -39,7 +41,7 @@ public class ConnectionManager : MonoBehaviour
         Online
     }
 
-    static ConnectionStatus _status = ConnectionStatus.Offline;
+    static ConnectionStatus _status = ConnectionStatus.Online;
     public static ConnectionStatus Status
     {
         get => _status;
@@ -64,13 +66,14 @@ public class ConnectionManager : MonoBehaviour
 
     public static ConnectionManager instance;
     public static CloudAPI API;
+    public static StaticAssetsTable staticAssetsTable;
     public SimulatorInfo simInfo;
     static int[] timeOutSequence = new[] { 1, 5, 15, 30 };
     ClientSettingsService service;
 
     public static Action<ConnectionStatus, string> OnStatusChanged = delegate { };
 
-    public string LinkUrl => Config.CloudUrl + "/clusters/link?token=" + simInfo.linkToken;
+    // public string LinkUrl => Config.CloudUrl + "/clusters/link?token=" + simInfo.linkToken;
 
     private void Start()
     {
@@ -84,24 +87,28 @@ public class ConnectionManager : MonoBehaviour
         instance = this;
         service = new ClientSettingsService();
         ClientSettings settings = service.GetOrMake();
+        staticAssetsTable=new StaticAssetsTable();
+        
 
-        if (string.IsNullOrEmpty(Config.CloudProxy))
-        {
-            API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID);
-        }
-        else
-        {
-            API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID, new Uri(Config.CloudProxy));
-        }
+        // if (string.IsNullOrEmpty(Config.CloudProxy))
+        // {
+        //     API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID);
+        // }
+        // else
+        // {
+        //     API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID, new Uri(Config.CloudProxy));
+        // }
 
 #if UNITY_EDITOR
         EditorApplication.playModeStateChanged += HandlePlayMode;
 #endif
-
+            //TODO :Find less hacky way
+            Status = ConnectionStatus.Online;
         if (settings.onlineStatus)
         {
             ConnectionStatusEvent();
         }
+
     }
 
 #if UNITY_EDITOR
@@ -109,9 +116,9 @@ public class ConnectionManager : MonoBehaviour
     {
         if (state == PlayModeStateChange.ExitingPlayMode)
         {
-            Debug.Log("Disconnecting before leaving playmode");
-            Status = ConnectionStatus.Offline;
-            API.Disconnect();
+            // Debug.Log("Disconnecting before leaving playmode");
+            // Status = ConnectionStatus.Offline;
+            // API.Disconnect();
         }
     }
 #endif
@@ -126,126 +133,129 @@ public class ConnectionManager : MonoBehaviour
 
     async Task Connect()
     {
-        try
-        {
-            simInfo = CloudAPI.GetInfo();
-            Status = ConnectionStatus.Connecting;
+        // try
+        // {
+        //     simInfo = CloudAPI.GetInfo();
+        //     Status = ConnectionStatus.Connecting;
+        //
+        //     int timeOutIndex = 0;
+        //     while (true)
+        //     {
+                // int timeOut = timeOutSequence[timeOutIndex];
 
-            int timeOutIndex = 0;
-            while (true)
-            {
-                int timeOut = timeOutSequence[timeOutIndex];
-
-                try
-                {
-                    ConnectionMessage = "Connecting to " + Config.CloudUrl;
-                    var stream = await API.Connect(simInfo);
-                    await ReadResponseLoop(stream);
+                // try
+                // {
+                    // ConnectionMessage = "Connecting to " + Config.CloudUrl;
+                    // var stream = await API.Connect(simInfo);
+                    // await ReadResponseLoop(stream);
+                    // TODO Check
                     // WISE closed our connection without any network error
                     // as of now, maintenance mode also causes this
-                    break;
-                }
-                catch (HttpRequestException ex)
-                {
-                    var message = ex.InnerException?.Message ?? ex.Message;
-                    // temporary network issue, we'll retry
-                    for (int i = 0; i < timeOut; i++)
-                    {
-                        ConnectionMessage = $"{message}, reconnecting after {timeOut - i} seconds";
-                        await Task.Delay(1000);
-                    }
-                }
-                finally
-                {
-                    API.Disconnect();
-                }
+                    Status = ConnectionStatus.Online;
+                    ConnectionStatusEvent();
+                //     break;
+                // }
+                // catch (HttpRequestException ex)
+                // {
+                //     var message = ex.InnerException?.Message ?? ex.Message;
+                //     // temporary network issue, we'll retry
+                //     for (int i = 0; i < timeOut; i++)
+                //     {
+                //         ConnectionMessage = $"{message}, reconnecting after {timeOut - i} seconds";
+                //         await Task.Delay(1000);
+                //     }
+                // }
+                // finally
+                // {
+                //     // API.Disconnect();
+                // }
 
-                if (!Config.RetryForever && Status == ConnectionStatus.Offline)
-                {
-                    ConnectionMessage = "Disconnected.";
-                    break;
-                }
+                // if (!Config.RetryForever && Status == ConnectionStatus.Offline)
+                // {
+                //     ConnectionMessage = "Disconnected.";
+                //     break;
+                // }
 
-                if (timeOutIndex < timeOutSequence.Length - 1)
-                {
-                    timeOutIndex++;
-                }
-                else if (!Config.RetryForever)
-                {
-                    ConnectionMessage = $"Failed to connect to cloud after {timeOutSequence.Length + 1} attempts, giving up.";
-                    break;
-                }
-            }
-        }
-        catch (CloudAPI.NoSuccessException ex)
-        {
-            // testcase: cloud_url = https://google.com
-            // testcase: wise in maintenance mode
-            ConnectionMessage = ex.StatusCode switch
-            {
-                HttpStatusCode.NotFound => "Cannot find cloud (404), giving up.",
-                HttpStatusCode.ServiceUnavailable => "Cloud unavailable, giving up.",
-                // maintenance mode issues 302 redirect on POST
-                HttpStatusCode.Redirect => "Cloud unavailable (302), giving up.",
-                _ => $"{(int)ex.StatusCode}: {ex.Message}, giving up."
-            };
-        }
-        catch (TaskCanceledException)
-        {
-            if (Status == ConnectionStatus.Connecting)
-            {
-                // TaskCancelledException occurs when a connection times out after 100 sec (default HttpClient.Timeout timespan)
-                // FIXME: should this case be part of the the retry loop?
-                // testcase: cloud_url=https://1.2.3.4
-                ConnectionMessage = "Connection to cloud timed out, giving up";
-            }
-            else
-            {
-                // but also when user cancels the connection during tcp connection phase
-                // testcase: cloud_url=https://1.2.3.4 then select online from dropdown within 100s
-                ConnectionMessage = "Connection cancelled.";
-            }
-        }
-        catch (System.Net.Sockets.SocketException se)
-        {
-            // FIXME: should this case be part of the the retry loop?
-            ConnectionMessage = $"Could not reach cloud at {Config.CloudUrl}: {se.Message}, giving up";
-        }
-        catch (Exception ex)
-        {
-            ConnectionMessage = $"Connection error: {ex.Message}";
-            Debug.LogException(ex);
-        }
-
-        Disconnect();
+                // if (timeOutIndex < timeOutSequence.Length - 1)
+                // {
+                //     timeOutIndex++;
+                // }
+                // else if (!Config.RetryForever)
+                // {
+                //     ConnectionMessage = $"Failed to connect to cloud after {timeOutSequence.Length + 1} attempts, giving up.";
+                //     break;
+                // }
+        //     }
+        // }
+        // catch (CloudAPI.NoSuccessException ex)
+        // {
+        //     // testcase: cloud_url = https://google.com
+        //     // testcase: wise in maintenance mode
+        //     ConnectionMessage = ex.StatusCode switch
+        //     {
+        //         HttpStatusCode.NotFound => "Cannot find cloud (404), giving up.",
+        //         HttpStatusCode.ServiceUnavailable => "Cloud unavailable, giving up.",
+        //         // maintenance mode issues 302 redirect on POST
+        //         HttpStatusCode.Redirect => "Cloud unavailable (302), giving up.",
+        //         _ => $"{(int)ex.StatusCode}: {ex.Message}, giving up."
+        //     };
+        // }
+        // catch (TaskCanceledException)
+        // {
+        //     if (Status == ConnectionStatus.Connecting)
+        //     {
+        //         // TaskCancelledException occurs when a connection times out after 100 sec (default HttpClient.Timeout timespan)
+        //         // FIXME: should this case be part of the the retry loop?
+        //         // testcase: cloud_url=https://1.2.3.4
+        //         ConnectionMessage = "Connection to cloud timed out, giving up";
+        //     }
+        //     else
+        //     {
+        //         // but also when user cancels the connection during tcp connection phase
+        //         // testcase: cloud_url=https://1.2.3.4 then select online from dropdown within 100s
+        //         ConnectionMessage = "Connection cancelled.";
+        //     }
+        // }
+        // catch (System.Net.Sockets.SocketException se)
+        // {
+        //     // FIXME: should this case be part of the the retry loop?
+        //     ConnectionMessage = $"Could not reach cloud at {Config.CloudUrl}: {se.Message}, giving up";
+        // }
+        // catch (Exception ex)
+        // {
+        //     ConnectionMessage = $"Connection error: {ex.Message}";
+        //     Debug.LogException(ex);
+        // }
+        //
+        // Disconnect();
     }
-
-    async Task ReadResponseLoop(Stream stream)
-    {
-        using (var reader = new StreamReader(stream))
-        {
-            try
-            {
-                string line;
-                while ((line = await reader.ReadLineAsync()) != null)
-                {
-                    await Parse(line);
-                }
-            }
-            catch (WebException) when (Status == ConnectionStatus.Offline)
-            {
-                // when disconnecting, it is expected the task is cancelled.
-            }
-        }
-
-        Debug.Log("WISE connection closed");
-    }
+    //
+    // async Task ReadResponseLoop(Stream stream)
+    // {
+    //     using (var reader = new StreamReader(stream))
+    //     {
+    //         try
+    //         {
+    //             string line;
+    //             while ((line = await reader.ReadLineAsync()) != null)
+    //             {
+    //                 await Parse(line);
+    //             }
+    //         }
+    //         catch (WebException) when (Status == ConnectionStatus.Offline)
+    //         {
+    //             // when disconnecting, it is expected the task is cancelled.
+    //         }
+    //     }
+    //
+    //     Debug.Log("WISE connection closed");
+    // }
 
     public void Disconnect()
     {
         try
         {
-            API.Disconnect();
+            // API.Disconnect();
             Status = ConnectionStatus.Offline;
         }
         catch (Exception ex)
@@ -281,7 +291,6 @@ public class ConnectionManager : MonoBehaviour
                             case "Config":
                                 {
                                     Status = ConnectionStatus.Online;
-
                                     SimulationData simData;
                                     try
                                     {
@@ -310,8 +319,8 @@ public class ConnectionManager : MonoBehaviour
                                     if (Loader.Instance.Status == SimulatorStatus.Idle || Loader.Instance.Status == SimulatorStatus.Stopping)
                                     {
                                         SimulationData simData = Newtonsoft.Json.JsonConvert.DeserializeObject<SimulationData>(deserialized.GetValue("data").ToString());
-                                        await API.UpdateStatus("Stopping", simData.Id, "stop requested but was not running simulation");
-                                        await API.UpdateStatus("Idle", simData.Id, "");
+                                        // await API.UpdateStatus("Stopping", simData.Id, "stop requested but was not running simulation");
+                                        // await API.UpdateStatus("Idle", simData.Id, "");
                                         return;
                                     }
                                     Loader.Instance.StopAsync();
@@ -334,14 +343,14 @@ public class ConnectionManager : MonoBehaviour
 
     public async void UpdateStatus(string status, string simGuid, string message = "")
     {
-        try
-        {
-            await API.UpdateStatus(status, simGuid, message);
-        }
-        catch (Exception ex)
-        {
-            Debug.LogException(ex);
-        }
+        // try
+        // {
+        //     await API.UpdateStatus(status, simGuid, message);
+        // }
+        // catch (Exception ex)
+        // {
+        //     Debug.LogException(ex);
+        // }
     }
 
     async void RunConnectTask()
@@ -354,14 +363,15 @@ public class ConnectionManager : MonoBehaviour
         switch (Status)
         {
             case ConnectionStatus.Offline:
-                RunConnectTask();
+                // RunConnectTask();
+                //TODO :Add checks here
                 service.UpdateOnlineStatus(true);
                 break;
             case ConnectionStatus.Connecting:
             case ConnectionStatus.Connected:
             case ConnectionStatus.Online:
-                Disconnect();
-                service.UpdateOnlineStatus(false);
+                // Disconnect();
+                service.UpdateOnlineStatus(true);
                 break;
             default:
                 break;
@@ -369,7 +379,8 @@ public class ConnectionManager : MonoBehaviour
     }
 }
 
-public class CloudAPI
+public class 
+    CloudAPI
 {
     HttpClient client;
     HttpClientHandler handler;

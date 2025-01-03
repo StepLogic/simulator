@@ -14,6 +14,7 @@ using UnityEngine.SceneManagement;
 using SimpleJSON;
 using ICSharpCode.SharpZipLib.Zip;
 using System.Threading.Tasks;
+using Simulator.StaticAssets;
 using Simulator.Web;
 
 namespace Simulator.Api.Commands
@@ -31,8 +32,8 @@ namespace Simulator.Api.Commands
         private async Task LoadMap(JSONNode args, string userMapId, int? seed = null)
         {
             var api = ApiManager.Instance;
-            MapDetailData mapData = await ConnectionManager.API.GetByIdOrName<MapDetailData>(userMapId);
-            var ret = await DownloadManager.GetAsset(BundleConfig.BundleTypes.Environment, mapData.AssetGuid, mapData.Name);
+            MapDetailData mapData = ConnectionManager.staticAssetsTable.GetByIdOrName(userMapId,true,StaticAssetType.maps).ToObject<MapDetailData>();
+            var ret = await LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Environment, mapData.AssetGuid, mapData.Name);
             api.StartCoroutine(LoadMapAssets(this, mapData, ret.LocalPath, userMapId, seed));
         }
 

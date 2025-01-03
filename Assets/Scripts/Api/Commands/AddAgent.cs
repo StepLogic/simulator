@@ -16,6 +16,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections.Concurrent;
+using Simulator.StaticAssets;
 
 namespace Simulator.Api.Commands
 {
@@ -75,7 +76,8 @@ namespace Simulator.Api.Commands
                     var agents = SimulatorManager.Instance.AgentManager;
                     GameObject agentGO = null;
 
-                    VehicleDetailData vehicleData = await ConnectionManager.API.GetByIdOrName<VehicleDetailData>(name);
+                    VehicleDetailData vehicleData = ConnectionManager.staticAssetsTable
+                        .GetByIdOrName(name, false, StaticAssetType.vehicles).ToObject<VehicleDetailData>();
                     var config = new AgentConfig(vehicleData.ToVehicleData());
                     config.Position = position;
                     config.Rotation = Quaternion.Euler(rotation);
@@ -86,7 +88,8 @@ namespace Simulator.Api.Commands
                     }
                     else
                     {
-                        var assetModel = await DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicleData.AssetGuid, vehicleData.Name);
+                        // var assetModel = await DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicleData.AssetGuid, vehicleData.Name);
+                        var assetModel = await LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicleData.AssetGuid, vehicleData.Name);
                         config.Prefab = Loader.LoadVehicleBundle(assetModel.LocalPath);
                     }
 
@@ -112,14 +115,14 @@ namespace Simulator.Api.Commands
 
                     if (config.BridgeData != null)
                     {
-                        var pluginTask = DownloadManager.GetAsset(BundleConfig.BundleTypes.Bridge, config.BridgeData.AssetGuid, config.BridgeData.Name);
+                        var pluginTask = LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Bridge, config.BridgeData.AssetGuid, config.BridgeData.Name);
                         downloads.Add(pluginTask);
                         assetDownloads.TryAdd(pluginTask, config.BridgeData.Type);
                     }
 
                     foreach (var sensor in sensorsToDownload)
                     {
-                        var pluginTask = DownloadManager.GetAsset(BundleConfig.BundleTypes.Sensor, sensor.Plugin.AssetGuid,
+                        var pluginTask = LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Sensor, sensor.Plugin.AssetGuid,
                             sensor.Name);
                         downloads.Add(pluginTask);
                         assetDownloads.TryAdd(pluginTask, sensor.Type);

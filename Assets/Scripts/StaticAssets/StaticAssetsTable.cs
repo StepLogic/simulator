@@ -6,17 +6,16 @@ using UnityEngine;
 using Newtonsoft.Json.Linq;
 // using System.Linq;
 using System.Collections;
-
+namespace Simulator.StaticAssets{
 
 #if UNITY_EDITOR
 #endif
-public struct StaticAssetType
-    {
-        public const string Plugins = "plugins";
-        public const string Vehicles = "vehicles";
-        public const string Maps = "maps";
-
-    }
+public enum StaticAssetType
+{
+    plugins,
+    vehicles,
+    maps
+}
 public class StaticAssetsTable
 {
   
@@ -24,7 +23,7 @@ public class StaticAssetsTable
   
       public StaticAssetsTable()
     {
-            string[] files = Directory.GetFiles("Constants", "*.json", SearchOption.AllDirectories);// load all constants
+            string[] files = Directory.GetFiles("~Constants", "*.json", SearchOption.AllDirectories);// load all constants
             GUIDTable=new Hashtable();
             Debug.Log("Loading GUID Table");
             foreach (string file in files) 
@@ -35,12 +34,25 @@ public class StaticAssetsTable
         Console.WriteLine("Loaded Asset Table");
     }
 
+    public JArray GetLibrary(StaticAssetType assetType)
+    {
+            return (JArray)GUIDTable[assetType.ToString()];
+    }
 
+public bool IsAssetNull(StaticAssetType assetType)
+{
+    if (!GUIDTable.ContainsKey(assetType))
+    {
+        return true;
+    }
+    Debug.Log(GUIDTable[assetType]);
+    return GUIDTable[assetType] != null;
+}
 
     public JToken  GetByIdOrName(string searchValue, bool ignoreCase, StaticAssetType assetType)
     {
-                JArray GUIDArray=(JArray)GUIDTable[assetType];
-                return InternalGetByIdOrName(GUIDArray,searchValue,ignoreCase);
+            JArray GUIDArray=(JArray)GUIDTable[assetType.ToString()];
+            return InternalGetByIdOrName(GUIDArray,searchValue,ignoreCase);
     }
 
  private  JToken InternalGetByIdOrName(JArray jarray, string searchValue, bool ignoreCase)
@@ -107,3 +119,4 @@ private  bool HasMatchingKey(JObject jObj, string propertyName, string searchVal
 
 }
 
+}
