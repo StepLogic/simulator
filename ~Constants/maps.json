@@ -1,0 +1,1383 @@
+[
+  {
+    "_id": {
+      "$oid": "6287d8ab7334ff8da9e509fe"
+    },
+    "cid": "a6e2d149-6a18-4b83-9029-4411d7b2e69a",
+    "name": "SingleLaneRoad",
+    "endpoint": "/api/v1/maps/a6e2d149-6a18-4b83-9029-4411d7b2e69a",
+    "data": {
+      "assetGuid": "b819be12-5d1e-416b-8d19-609f54f50323",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/b819be12-5d1e-416b-8d19-609f54f50323",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "a6e2d149-6a18-4b83-9029-4411d7b2e69a",
+      "name": "SingleLaneRoad",
+      "description": "This map is a simple two-way single-lane road used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/b819be12-5d1e-416b-8d19-609f54f50323",
+      "lastVersionDate": "2021-10-01T20:56:37.000Z",
+      "lastAssetGuid": "b819be12-5d1e-416b-8d19-609f54f50323",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:29.000Z",
+      "updatedAt": "2021-10-01T20:56:37.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ab7334ff8da9e509ff"
+    },
+    "cid": "e6dc21da-0105-4534-a30d-c1939a8a4ff6",
+    "name": "WideFlatMap",
+    "endpoint": "/api/v1/maps/e6dc21da-0105-4534-a30d-c1939a8a4ff6",
+    "data": {
+      "assetGuid": "755177d3-4c26-4a8f-8c0d-55ed855847e4",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/755177d3-4c26-4a8f-8c0d-55ed855847e4",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "e6dc21da-0105-4534-a30d-c1939a8a4ff6",
+      "name": "WideFlatMap",
+      "description": "This map is a simple wise-lane road used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/755177d3-4c26-4a8f-8c0d-55ed855847e4",
+      "lastVersionDate": "2021-10-01T20:56:43.000Z",
+      "lastAssetGuid": "755177d3-4c26-4a8f-8c0d-55ed855847e4",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:33.000Z",
+      "updatedAt": "2021-10-01T20:56:43.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ac7334ff8da9e50a00"
+    },
+    "cid": "06773677-1ce3-492f-9fe2-b3147e126e27",
+    "name": "CubeTown",
+    "endpoint": "/api/v1/maps/06773677-1ce3-492f-9fe2-b3147e126e27",
+    "data": {
+      "assetGuid": "b606ca6e-8fc4-460c-820b-c28ea77ca2d5",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/b606ca6e-8fc4-460c-820b-c28ea77ca2d5",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "06773677-1ce3-492f-9fe2-b3147e126e27",
+      "name": "CubeTown",
+      "description": "This map is a virtual environment with block obstacles used to perform basic testing of vehicles. It also serves as an example for how to create a custom 3D environment for SVL Simulator.",
+      "imageUrl": "/api/v1/assets/download/preview/b606ca6e-8fc4-460c-820b-c28ea77ca2d5",
+      "lastVersionDate": "2021-10-01T20:56:48.000Z",
+      "lastAssetGuid": "b606ca6e-8fc4-460c-820b-c28ea77ca2d5",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:35.000Z",
+      "updatedAt": "2021-10-01T20:56:48.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 1
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ac7334ff8da9e50a01"
+    },
+    "cid": "514ff748-47a3-4933-adc2-1c0325d6a118",
+    "name": "Curve2LaneOpposing",
+    "endpoint": "/api/v1/maps/514ff748-47a3-4933-adc2-1c0325d6a118",
+    "data": {
+      "assetGuid": "d58a61b3-7156-4dbf-ac2a-ae8f2b9116c1",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/d58a61b3-7156-4dbf-ac2a-ae8f2b9116c1",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "514ff748-47a3-4933-adc2-1c0325d6a118",
+      "name": "Curve2LaneOpposing",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/d58a61b3-7156-4dbf-ac2a-ae8f2b9116c1",
+      "lastVersionDate": "2021-10-01T20:56:52.000Z",
+      "lastAssetGuid": "d58a61b3-7156-4dbf-ac2a-ae8f2b9116c1",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:36.000Z",
+      "updatedAt": "2021-10-01T20:56:52.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ad7334ff8da9e50a02"
+    },
+    "cid": "5f78dc72-952c-47fd-889a-96c4a4049795",
+    "name": "Straight2LaneOpposingCulDeSecIslandRaised",
+    "endpoint": "/api/v1/maps/5f78dc72-952c-47fd-889a-96c4a4049795",
+    "data": {
+      "assetGuid": "1ff90ade-4e55-4541-a19b-48f2659f48da",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/1ff90ade-4e55-4541-a19b-48f2659f48da",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "5f78dc72-952c-47fd-889a-96c4a4049795",
+      "name": "Straight2LaneOpposingCulDeSecIslandRaised",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/1ff90ade-4e55-4541-a19b-48f2659f48da",
+      "lastVersionDate": "2021-10-01T20:56:53.000Z",
+      "lastAssetGuid": "1ff90ade-4e55-4541-a19b-48f2659f48da",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:36.000Z",
+      "updatedAt": "2021-10-01T20:56:53.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ad7334ff8da9e50a03"
+    },
+    "cid": "1e2287cf-c590-4804-bcb1-18b2fd3752d1",
+    "name": "Straight1LaneSame",
+    "endpoint": "/api/v1/maps/1e2287cf-c590-4804-bcb1-18b2fd3752d1",
+    "data": {
+      "assetGuid": "03621315-a971-48e2-952e-8ae16367d156",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/03621315-a971-48e2-952e-8ae16367d156",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "1e2287cf-c590-4804-bcb1-18b2fd3752d1",
+      "name": "Straight1LaneSame",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/03621315-a971-48e2-952e-8ae16367d156",
+      "lastVersionDate": "2021-10-01T20:56:52.000Z",
+      "lastAssetGuid": "03621315-a971-48e2-952e-8ae16367d156",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:39.000Z",
+      "updatedAt": "2021-10-01T20:56:52.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ad7334ff8da9e50a04"
+    },
+    "cid": "7d7e88de-bec0-4e70-878b-d1d52885d7ed",
+    "name": "Straight1LanePedestrian",
+    "endpoint": "/api/v1/maps/7d7e88de-bec0-4e70-878b-d1d52885d7ed",
+    "data": {
+      "assetGuid": "7f47c666-d2f7-44d8-99e1-41594cecc545",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/7f47c666-d2f7-44d8-99e1-41594cecc545",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "7d7e88de-bec0-4e70-878b-d1d52885d7ed",
+      "name": "Straight1LanePedestrian",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/7f47c666-d2f7-44d8-99e1-41594cecc545",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "7f47c666-d2f7-44d8-99e1-41594cecc545",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:39.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ae7334ff8da9e50a05"
+    },
+    "cid": "54d489b5-5682-49aa-80b3-0530bcf4ed10",
+    "name": "Straight2LaneOpposingPedestrianCrosswalk",
+    "endpoint": "/api/v1/maps/54d489b5-5682-49aa-80b3-0530bcf4ed10",
+    "data": {
+      "assetGuid": "b554f105-64fb-47db-a280-67fc32af7b63",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/b554f105-64fb-47db-a280-67fc32af7b63",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "54d489b5-5682-49aa-80b3-0530bcf4ed10",
+      "name": "Straight2LaneOpposingPedestrianCrosswalk",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/b554f105-64fb-47db-a280-67fc32af7b63",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "b554f105-64fb-47db-a280-67fc32af7b63",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:40.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ae7334ff8da9e50a06"
+    },
+    "cid": "671868be-44f9-44a1-913c-cb0f29d12634",
+    "name": "Straight2LaneOpposing",
+    "endpoint": "/api/v1/maps/671868be-44f9-44a1-913c-cb0f29d12634",
+    "data": {
+      "assetGuid": "7f4d4eb4-bef4-4af1-806f-7e3b40784164",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/7f4d4eb4-bef4-4af1-806f-7e3b40784164",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "671868be-44f9-44a1-913c-cb0f29d12634",
+      "name": "Straight2LaneOpposing",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/7f4d4eb4-bef4-4af1-806f-7e3b40784164",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "7f4d4eb4-bef4-4af1-806f-7e3b40784164",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:40.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8ae7334ff8da9e50a07"
+    },
+    "cid": "a1a225fc-dc50-4bba-b33c-330ea89be220",
+    "name": "Straight2LaneOpposingCulDeSec",
+    "endpoint": "/api/v1/maps/a1a225fc-dc50-4bba-b33c-330ea89be220",
+    "data": {
+      "assetGuid": "6a582ec5-e589-4c06-8fcd-575913c97956",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/6a582ec5-e589-4c06-8fcd-575913c97956",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "a1a225fc-dc50-4bba-b33c-330ea89be220",
+      "name": "Straight2LaneOpposingCulDeSec",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/6a582ec5-e589-4c06-8fcd-575913c97956",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "6a582ec5-e589-4c06-8fcd-575913c97956",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:40.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8af7334ff8da9e50a08"
+    },
+    "cid": "986187bf-02d7-44c6-820e-be39a7a58df2",
+    "name": "Curve1LaneSame",
+    "endpoint": "/api/v1/maps/986187bf-02d7-44c6-820e-be39a7a58df2",
+    "data": {
+      "assetGuid": "decf3c08-1578-42c9-9b81-14f66eaaecae",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/decf3c08-1578-42c9-9b81-14f66eaaecae",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "986187bf-02d7-44c6-820e-be39a7a58df2",
+      "name": "Curve1LaneSame",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/decf3c08-1578-42c9-9b81-14f66eaaecae",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "decf3c08-1578-42c9-9b81-14f66eaaecae",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:42.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8af7334ff8da9e50a09"
+    },
+    "cid": "a62ee883-91fc-4c9d-bff7-3f69d4befae1",
+    "name": "Straight2LaneOpposingMedianRaisedPedestrianCrosswalk",
+    "endpoint": "/api/v1/maps/a62ee883-91fc-4c9d-bff7-3f69d4befae1",
+    "data": {
+      "assetGuid": "ec9130a2-9e63-403b-b732-fc50e2e98187",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/ec9130a2-9e63-403b-b732-fc50e2e98187",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "a62ee883-91fc-4c9d-bff7-3f69d4befae1",
+      "name": "Straight2LaneOpposingMedianRaisedPedestrianCrosswalk",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/ec9130a2-9e63-403b-b732-fc50e2e98187",
+      "lastVersionDate": "2021-10-01T20:56:57.000Z",
+      "lastAssetGuid": "ec9130a2-9e63-403b-b732-fc50e2e98187",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:42.000Z",
+      "updatedAt": "2021-10-01T20:56:57.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8af7334ff8da9e50a0a"
+    },
+    "cid": "b39d3ef9-21d7-409d-851b-4c90dad80a25",
+    "name": "Straight2LaneSame",
+    "endpoint": "/api/v1/maps/b39d3ef9-21d7-409d-851b-4c90dad80a25",
+    "data": {
+      "assetGuid": "8cc07d43-9a62-476e-9d7e-312502b47500",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/8cc07d43-9a62-476e-9d7e-312502b47500",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "b39d3ef9-21d7-409d-851b-4c90dad80a25",
+      "name": "Straight2LaneSame",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/8cc07d43-9a62-476e-9d7e-312502b47500",
+      "lastVersionDate": "2021-10-01T20:57:00.000Z",
+      "lastAssetGuid": "8cc07d43-9a62-476e-9d7e-312502b47500",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:42.000Z",
+      "updatedAt": "2021-10-01T20:57:00.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b07334ff8da9e50a0b"
+    },
+    "cid": "b78b543c-15dc-41d4-8db8-173f1d81d8ae",
+    "name": "Straight2LaneSameCurbRight",
+    "endpoint": "/api/v1/maps/b78b543c-15dc-41d4-8db8-173f1d81d8ae",
+    "data": {
+      "assetGuid": "ac65c414-7209-467c-a557-dedf75886d46",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/ac65c414-7209-467c-a557-dedf75886d46",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "b78b543c-15dc-41d4-8db8-173f1d81d8ae",
+      "name": "Straight2LaneSameCurbRight",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/ac65c414-7209-467c-a557-dedf75886d46",
+      "lastVersionDate": "2021-10-01T20:56:56.000Z",
+      "lastAssetGuid": "ac65c414-7209-467c-a557-dedf75886d46",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:42.000Z",
+      "updatedAt": "2021-10-01T20:56:56.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b07334ff8da9e50a0c"
+    },
+    "cid": "e01ab79f-b796-4de5-bb2c-90924274c109",
+    "name": "Straight3Lane1Opposing",
+    "endpoint": "/api/v1/maps/e01ab79f-b796-4de5-bb2c-90924274c109",
+    "data": {
+      "assetGuid": "8ea672ea-f567-480a-8f51-673c04d07ab9",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/8ea672ea-f567-480a-8f51-673c04d07ab9",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "e01ab79f-b796-4de5-bb2c-90924274c109",
+      "name": "Straight3Lane1Opposing",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/8ea672ea-f567-480a-8f51-673c04d07ab9",
+      "lastVersionDate": "2021-10-01T20:57:01.000Z",
+      "lastAssetGuid": "8ea672ea-f567-480a-8f51-673c04d07ab9",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:42.000Z",
+      "updatedAt": "2021-10-01T20:57:01.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b17334ff8da9e50a0d"
+    },
+    "cid": "a3a818b5-c66b-488a-a780-979bd5692db1",
+    "name": "Straight1LanePedestrianCrosswalk",
+    "endpoint": "/api/v1/maps/a3a818b5-c66b-488a-a780-979bd5692db1",
+    "data": {
+      "assetGuid": "f1d0d3ab-3c7f-4158-92ba-f03e16901e11",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/f1d0d3ab-3c7f-4158-92ba-f03e16901e11",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "a3a818b5-c66b-488a-a780-979bd5692db1",
+      "name": "Straight1LanePedestrianCrosswalk",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/f1d0d3ab-3c7f-4158-92ba-f03e16901e11",
+      "lastVersionDate": "2021-10-01T20:57:01.000Z",
+      "lastAssetGuid": "f1d0d3ab-3c7f-4158-92ba-f03e16901e11",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:43.000Z",
+      "updatedAt": "2021-10-01T20:57:01.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b17334ff8da9e50a0e"
+    },
+    "cid": "c5ab65f6-4904-4369-b211-98aaeb353e24",
+    "name": "Straight2LaneOpposingPedestrianCrosswalk3Ways",
+    "endpoint": "/api/v1/maps/c5ab65f6-4904-4369-b211-98aaeb353e24",
+    "data": {
+      "assetGuid": "457ba5f5-277e-4d50-9e92-8cf53ea2b926",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/457ba5f5-277e-4d50-9e92-8cf53ea2b926",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "c5ab65f6-4904-4369-b211-98aaeb353e24",
+      "name": "Straight2LaneOpposingPedestrianCrosswalk3Ways",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/457ba5f5-277e-4d50-9e92-8cf53ea2b926",
+      "lastVersionDate": "2021-10-01T20:57:01.000Z",
+      "lastAssetGuid": "457ba5f5-277e-4d50-9e92-8cf53ea2b926",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:43.000Z",
+      "updatedAt": "2021-10-01T20:57:01.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b17334ff8da9e50a0f"
+    },
+    "cid": "1f61c797-0e03-4868-9e2d-e9041dbf6dee",
+    "name": "Straight2LaneOpposingPedestrianCrosswalk3WaysTrafficSignal",
+    "endpoint": "/api/v1/maps/1f61c797-0e03-4868-9e2d-e9041dbf6dee",
+    "data": {
+      "assetGuid": "6603ea68-284a-44da-96ea-14d2624727cc",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/6603ea68-284a-44da-96ea-14d2624727cc",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "1f61c797-0e03-4868-9e2d-e9041dbf6dee",
+      "name": "Straight2LaneOpposingPedestrianCrosswalk3WaysTrafficSignal",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/6603ea68-284a-44da-96ea-14d2624727cc",
+      "lastVersionDate": "2021-10-01T20:56:47.000Z",
+      "lastAssetGuid": "6603ea68-284a-44da-96ea-14d2624727cc",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:43.000Z",
+      "updatedAt": "2021-10-01T20:56:47.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6287d8b27334ff8da9e50a11"
+    },
+    "cid": "7294b874-5f71-43a2-bbe2-f2e58800ed0d",
+    "name": "Straight2LaneOpposingPedestrianCrosswalk3WaysStopSign",
+    "endpoint": "/api/v1/maps/7294b874-5f71-43a2-bbe2-f2e58800ed0d",
+    "data": {
+      "assetGuid": "2831f329-1184-4117-9ae8-4c61902a4f33",
+      "isShared": false,
+      "isFavored": false,
+      "isOwned": false,
+      "accessInfo": {
+        "userAccessType": "public",
+        "owner": {
+          "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+          "firstName": "SVL",
+          "lastName": "Content"
+        }
+      },
+      "geoJsonUrl": "/api/v1/assets/download/geojson/2831f329-1184-4117-9ae8-4c61902a4f33",
+      "supportedSimulatorVersions": [
+        "2021.3",
+        "2021.2",
+        "2021.2.2",
+        "2021.1",
+        "2021.1.1"
+      ],
+      "id": "7294b874-5f71-43a2-bbe2-f2e58800ed0d",
+      "name": "Straight2LaneOpposingPedestrianCrosswalk3WaysStopSign",
+      "description": "This map is a simple road setting used for basic test cases. This is a convenient map for running basic scenarios for your autonomous driving system modules.",
+      "imageUrl": "/api/v1/assets/download/preview/2831f329-1184-4117-9ae8-4c61902a4f33",
+      "lastVersionDate": "2021-10-01T20:56:41.000Z",
+      "lastAssetGuid": "2831f329-1184-4117-9ae8-4c61902a4f33",
+      "ownerId": "0d888b00-fa53-47c1-882a-b68391268a11",
+      "supportedPlatforms": null,
+      "version": null,
+      "licenseName": "LG Content",
+      "authorName": null,
+      "authorUrl": null,
+      "copyright": "LG Electronics Inc.",
+      "hdmaps": "apollo30,apollo50,autoware,lanelet2,opendrive",
+      "status": "active",
+      "accessType": "public",
+      "createdAt": "2021-03-17T20:28:43.000Z",
+      "updatedAt": "2021-10-01T20:56:41.000Z",
+      "tags": [
+        {
+          "name": "lg",
+          "meta": {
+            "sortKey": 0
+          }
+        },
+        {
+          "name": "api",
+          "meta": {
+            "sortKey": 1
+          }
+        },
+        {
+          "name": "test",
+          "meta": {
+            "sortKey": 2
+          }
+        }
+      ],
+      "owner": {
+        "id": "0d888b00-fa53-47c1-882a-b68391268a11",
+        "firstName": "SVL",
+        "lastName": "Content"
+      }
+    }
+  }
+]
