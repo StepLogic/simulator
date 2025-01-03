@@ -53,7 +53,7 @@
 /svlsimulator-*.zip
 /UserSettings/EditorUserSettings.asset*
 /~BaseAssets
-/~Constants
+# /~Constants
 # Houdini Engine Unity
 /heu_session.txt
 /heu_settings.ini
