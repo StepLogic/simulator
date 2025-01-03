@@ -133,9 +133,3 @@ README.md text eol=crlf
 ~BaseAssets/maps/d818e54e-63ac-47e9-ba13-fa5b5c6406e4 filter=lfs diff=lfs merge=lfs -text
 ~BaseAssets/maps/37d02526-ae12-4acf-9073-ea9715cd745e filter=lfs diff=lfs merge=lfs -text
 ~BaseAssets/maps/68b3eec6-a010-4731-948a-fcb2b4597117 filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/vehicles filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/geojson.json filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/hdmaps filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/maps filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/plugins filter=lfs diff=lfs merge=lfs -text
-~BaseAssets/preview filter=lfs diff=lfs merge=lfs -text
