@@ -19,6 +19,7 @@ namespace Simulator.ScenarioEditor.Managers
     using UnityEngine;
     using UnityEngine.SceneManagement;
     using Web;
+    using Simulator.StaticAssets;
 
     /// <summary>
     /// Manager for calculating the map's meta-data, loading other maps and caching last loaded map
@@ -123,25 +124,33 @@ namespace Simulator.ScenarioEditor.Managers
         /// Loads and lists all the available maps models from the cloud
         /// </summary>
         public async Task Initialize()
-        {
+            { 
+                //Debug.Log("SVL:initalized");
             if (IsInitialized)
                 return;
-            var library = await ConnectionManager.API.GetLibrary<MapDetailData>();
+            var library =  await Task.Run(() =>ConnectionManager.staticAssetsTable.GetLibrary(StaticAssetType.maps));
 
             var assetService = new AssetService();
             var mapsInDatabase = assetService.List(BundleConfig.BundleTypes.Environment);
             var cachedMaps = mapsInDatabase as AssetModel[] ?? mapsInDatabase.ToArray();
-
+            // Debug.Log(library);
             foreach (var mapDetailData in library)
             {
-                var newMap = new MapMetaData(mapDetailData.Id, mapDetailData.Name, mapDetailData.AssetGuid)
+                var detailData=mapDetailData["data"];
+                // Debug.Log(detailData);
+                // Debug.Log($"{detailData["name"]}");
+                // TODO: Fix here
+                var newMap = new MapMetaData((string)detailData["id"], (string)detailData["name"], (string)detailData["assetGuid"])
                 {
-                    assetModel = cachedMaps.FirstOrDefault(cachedMap => cachedMap.AssetGuid == mapDetailData.AssetGuid)
+                    assetModel = cachedMaps.FirstOrDefault(cachedMap => cachedMap.AssetGuid == (string)detailData["assetGuid"])
                 };
+                
+                // Debug.Log($"Assets GUID {newMap.guid}");
                 AvailableMaps.Add(newMap);
             }
 
             IsInitialized = true;
+            // Debug.Log("SVL:initialized");
             Debug.Log($"{GetType().Name} scenario editor extension has been initialized.");
         }
 
@@ -290,7 +299,7 @@ namespace Simulator.ScenarioEditor.Managers
                 loadingProcess?.Update($"Downloading {p.Item1} {p.Item2:F}%.");
             });
             map.assetModel =
-                await DownloadManager.GetAsset(BundleConfig.BundleTypes.Environment, map.assetGuid, map.name,
+                await LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Environment, map.assetGuid, map.name,
                     progressUpdate);
             ScenarioManager.Instance.ReportAssetFinishedDownload(map.assetGuid);
         }

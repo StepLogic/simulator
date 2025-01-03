@@ -238,14 +238,14 @@ namespace Simulator.Web
 
         public void OnLinkButtonClicked()
         {
-            if (ConnectionManager.Status == ConnectionManager.ConnectionStatus.Connected)
-            {
-                Application.OpenURL(ConnectionManager.instance.LinkUrl);
-            }
-            else if (ConnectionManager.Status == ConnectionManager.ConnectionStatus.Online)
-            {
-                Application.OpenURL(Simulator.Web.Config.CloudUrl);
-            }
+            // if (ConnectionManager.Status == ConnectionManager.ConnectionStatus.Connected)
+            // {
+            //     Application.OpenURL(ConnectionManager.instance.LinkUrl);
+            // }
+            // else if (ConnectionManager.Status == ConnectionManager.ConnectionStatus.Online)
+            // {
+            //     Application.OpenURL(Simulator.Web.Config.CloudUrl);
+            // }
         }
 
         public void SetLoaderUIState(LoaderUIStateType state)
@@ -271,7 +271,7 @@ namespace Simulator.Web
             statusMenuRoot.SetActive(false);
             if (ConnectionManager.Status == ConnectionManager.ConnectionStatus.Online)
             {
-                ConnectionManager.instance.Disconnect();
+                // ConnectionManager.instance.Disconnect();
             }
             Config.RegenerateSimID();
         }

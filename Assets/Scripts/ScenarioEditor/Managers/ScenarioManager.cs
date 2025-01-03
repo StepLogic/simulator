@@ -5,6 +5,8 @@
  *
  */
 
+using System.Linq;
+
 namespace Simulator.ScenarioEditor.Managers
 {
     using System;
@@ -278,94 +280,101 @@ namespace Simulator.ScenarioEditor.Managers
         /// Initialization method
         /// </summary>
         private async Task Initialize()
+{
+    if (State != InitializationState.Deinitialized)
+        return;
+    State = InitializationState.Initializing;
+    var loadingProcess = loadingPanel.AddProgress();
+
+    try
+    {
+        //Initialize all the scenario editor extensions
+        var managersTypes = ReflectionCache.FindTypes(type =>
+            typeof(IScenarioEditorExtension).IsAssignableFrom(type) && !type.IsAbstract);
+        loadingProcess.Update("Loading the Visual Scenario Editor.");
+        var tasks = new List<(Task Task, string Name)>();  // Track both task and extension name
+        
+        loadingProcess.Update("Loading Progress");
+
+        // Handle prefab extensions
+        foreach (var extensionPrefab in extensions)
         {
-            if (State != InitializationState.Deinitialized)
-                return;
-            State = InitializationState.Initializing;
-            var loadingProcess = loadingPanel.AddProgress();
-
-            //Initialize all the scenario editor extensions
-            var managersTypes = ReflectionCache.FindTypes(type =>
-                typeof(IScenarioEditorExtension).IsAssignableFrom(type) && !type.IsAbstract);
-            loadingProcess.Update("Loading the Visual Scenario Editor.");
-            var tasks = new Task[managersTypes.Count];
-            var i = 0;
-            foreach (var extensionPrefab in extensions)
+            var addon = Instantiate(extensionPrefab, transform);
+            var scenarioManager = addon.GetComponent<IScenarioEditorExtension>();
+            if (scenarioManager != null)
             {
-                var addon = Instantiate(extensionPrefab, transform);
-                var scenarioManager = addon.GetComponent<IScenarioEditorExtension>();
-                if (scenarioManager != null)
-                {
-                    Debug.Log($"Loading the VSE extension: {scenarioManager.GetType().Name}.");
-                    var type = scenarioManager.GetType();
-                    managersTypes.Remove(type);
-                    tasks[i++] = scenarioManager.Initialize();
-                    scenarioEditorExtensions.Add(type, scenarioManager);
-                }
+                var type = scenarioManager.GetType();
+                Debug.Log($"Loading the VSE extension: {type.Name}.");
+                managersTypes.Remove(type);
+                tasks.Add((scenarioManager.Initialize(), type.Name));
+                scenarioEditorExtensions.Add(type, scenarioManager);
             }
-
-            foreach (var scenarioManagerType in managersTypes)
-            {
-                if (scenarioManagerType.IsSubclassOf(typeof(MonoBehaviour)))
-                {
-                    Debug.Log($"Loading the VSE extension: {scenarioManagerType.Name}.");
-                    var go = new GameObject(scenarioManagerType.Name, scenarioManagerType);
-                    go.transform.SetParent(transform);
-                    var scenarioManager = go.GetComponent(scenarioManagerType) as IScenarioEditorExtension;
-                    tasks[i++] = scenarioManager?.Initialize();
-                    scenarioEditorExtensions.Add(scenarioManagerType, scenarioManager);
-                }
-                else
-                {
-                    Debug.Log($"Loading the VSE extension: {scenarioManagerType.Name}.");
-                    var scenarioManager = Activator.CreateInstance(scenarioManagerType) as IScenarioEditorExtension;
-                    tasks[i++] = scenarioManager?.Initialize();
-                    scenarioEditorExtensions.Add(scenarioManagerType, scenarioManager);
-                }
-            }
-
-            try
-            {
-                await Task.WhenAll(tasks);
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError(ex.Message);
-                StopInitialization();
-                return;
-            }
-
-            //Initialize map
-            var mapManager = GetExtension<ScenarioMapManager>();
-            mapManager.MapChanged += OnMapLoaded;
-            try
-            {
-                await mapManager.LoadMapAsync();
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Error while loading map in the VSE: {ex.Message}.");
-                StopInitialization();
-                return;
-            }
-
-            //Initialize the inspector
-            try
-            {
-                inspector.Initialize();
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Error while loading the VSE inspector: {ex.Message}.");
-                StopInitialization();
-                return;
-            }
-
-            loadingProcess.Update("Visual Scenario Editor has been loaded.");
-            loadingProcess.NotifyCompletion();
-            State = InitializationState.Initialized;
-            Initialized?.Invoke();
         }
+
+        Debug.Log(managersTypes);
+        // Handle remaining types
+        foreach (var scenarioManagerType in managersTypes)
+        {
+            IScenarioEditorExtension scenarioManager;
+            if (scenarioManagerType.IsSubclassOf(typeof(MonoBehaviour)))
+            {
+                Debug.Log($"Loading the VSE extension: {scenarioManagerType.Name}.");
+                var go = new GameObject(scenarioManagerType.Name, scenarioManagerType);
+                go.transform.SetParent(transform);
+                scenarioManager = go.GetComponent(scenarioManagerType) as IScenarioEditorExtension;
+            }
+            else
+            {
+                Debug.Log($"Loading the VSE extension: {scenarioManagerType.Name}.");
+                scenarioManager = Activator.CreateInstance(scenarioManagerType) as IScenarioEditorExtension;
+            }
+
+            if (scenarioManager != null)
+            {
+                tasks.Add((scenarioManager.Initialize(), scenarioManagerType.Name));
+                scenarioEditorExtensions.Add(scenarioManagerType, scenarioManager);
+            }
+        }
+
+        Debug.Log("Awaiting Tasks Completion");
+        try
+        {
+            await Task.WhenAll(tasks.Select(t => t.Task));
+        }
+        catch (Exception)
+        {
+            // Check each task's status
+            foreach (var (task, name) in tasks)
+            {
+                if (task.IsFaulted)
+                {
+                    Debug.LogError($"VSE extension '{name}' failed to initialize with error: {task.Exception?.InnerException?.Message}");
+                    Debug.LogError($"Stack trace: {task.Exception?.InnerException?.StackTrace}");
+                }
+            }
+            throw; // Re-throw to handle in outer catch
+        }
+
+        //Initialize map
+        var mapManager = GetExtension<ScenarioMapManager>();
+        mapManager.MapChanged += OnMapLoaded;
+        await mapManager.LoadMapAsync();
+
+        //Initialize the inspector
+        inspector.Initialize();
+
+        loadingProcess.Update("Visual Scenario Editor has been loaded.");
+        loadingProcess.NotifyCompletion();
+        State = InitializationState.Initialized;
+        Initialized?.Invoke();
+    }
+    catch (Exception ex)
+    {
+        Debug.LogError($"VSE initialization failed: {ex.Message}");
+        Debug.LogError($"Stack trace: {ex.StackTrace}");
+        StopInitialization();
+    }
+}
 
         /// <summary>
         /// Stops the scenario manager initialization and exits the scenario editor
@@ -395,7 +404,6 @@ namespace Simulator.ScenarioEditor.Managers
             {
                 DownloadManager.StopAssetDownload(assetBeingDownloaded);
             }
-
             assetsBeingDownloaded.Clear();
             State = InitializationState.Deinitialized;
         }

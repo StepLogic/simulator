@@ -76,7 +76,9 @@ namespace Simulator.ScenarioEditor.Managers
             var loadingProcess = ScenarioManager.Instance.loadingPanel.AddProgress();
             loadingProcess.Update("Initializing controllables.");
             await ScenarioManager.Instance.WaitForExtension<InputManager>();
+            loadingProcess.Update("Loaded Input Manager");
             await ScenarioManager.Instance.WaitForExtension<ScenarioMapManager>();
+            loadingProcess.Update("Loaded Scenario Map Manager");
             Source = Instantiate(source, transform);
             var sourceProgress = new Progress<float>(f =>
                 loadingProcess.Update($"Loading controllables {f:P}."));

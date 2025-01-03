@@ -5,6 +5,8 @@
  *
  */
 
+using Simulator.StaticAssets;
+
 namespace Simulator.ScenarioEditor.Agents
 {
     using System;
@@ -47,41 +49,46 @@ namespace Simulator.ScenarioEditor.Agents
         /// <inheritdoc/>
         public override async Task Initialize(IProgress<float> progress)
         {
-            var library = await ConnectionManager.API.GetLibrary<VehicleDetailData>();
+            var library =  await Task.Run(() =>ConnectionManager.staticAssetsTable.GetLibrary(StaticAssetType.vehicles));
 
             var assetService = new AssetService();
             var vehiclesInDatabase = assetService.List(BundleConfig.BundleTypes.Vehicle);
             var cachedVehicles = vehiclesInDatabase as AssetModel[] ?? vehiclesInDatabase.ToArray();
 
-            for (var i = 0; i < library.Length; i++)
-            {
-                var vehicleDetailData = library[i];
+            for (var i = 0; i < library.Count; i++)
+            {  //TODO Make better
+                var vehicleDetailData = library[i]["data"];
                 // Ignore vehicles with invalid data
-                if (string.IsNullOrEmpty(vehicleDetailData.Name) || string.IsNullOrEmpty(vehicleDetailData.AssetGuid))
+                if (string.IsNullOrEmpty((string)vehicleDetailData["name"]) || string.IsNullOrEmpty((string)vehicleDetailData["assetGuid"]))
                     continue;
-                Debug.Log($"Loading ego vehicle {vehicleDetailData.Name} from the library.");
+                Debug.Log($"Loading ego vehicle {vehicleDetailData["name"]} from the library.");
                 var sb = new StringBuilder();
-                sb.Append(vehicleDetailData.Description);
-                var newVehicle = new EgoAgentVariant(this, vehicleDetailData.Name, null,
-                    sb.ToString(), vehicleDetailData.Id, vehicleDetailData.AssetGuid)
+                sb.Append(vehicleDetailData["description"]);
+                // Debug.Log(vehicleDetailData["sensorsConfigurations"]);
+                var sensorConfigurations = vehicleDetailData["sensorConfigurations"];
+                var newVehicle = new EgoAgentVariant(this,(string)vehicleDetailData["name"], null,
+                    sb.ToString(), (string)vehicleDetailData["id"], (string)vehicleDetailData["assetGuid"])
                 {
                     assetModel =
-                        cachedVehicles.FirstOrDefault(model => model.AssetGuid == vehicleDetailData.AssetGuid)
+                        cachedVehicles.FirstOrDefault(model => model.AssetGuid == (string)vehicleDetailData["assetGuid"])
                 };
-                foreach (var sensorsConfiguration in vehicleDetailData.SensorsConfigurations)
-                {
-                    newVehicle.SensorsConfigurations.Add(new EgoAgentVariant.SensorsConfiguration
+                if (sensorConfigurations != null){
+                    foreach (var sensorsConfiguration in vehicleDetailData["sensorsConfigurations"])
                     {
-                        Id = sensorsConfiguration.Id,
-                        Name = sensorsConfiguration.Name
-                    });
+                        ;
+                        newVehicle.SensorsConfigurations.Add(new EgoAgentVariant.SensorsConfiguration
+                        {
+                            Id = (string)sensorsConfiguration["id"],
+                            Name = (string)sensorsConfiguration["name"]
+                        });
+                    }
                 }
 
                 if (newVehicle.assetModel != null)
                     newVehicle.AcquirePrefab();
 
                 Variants.Add(newVehicle);
-                progress.Report((float) (i + 1) / library.Length);
+                progress.Report((float) (i + 1) / library.Count);
             }
         }
 
