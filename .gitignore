@@ -52,7 +52,7 @@
 /svlsimulator-bundles*.html
 /svlsimulator-*.zip
 /UserSettings/EditorUserSettings.asset*
-/~BaseAssets/*
+# /~BaseAssets/*
 # /~Constants
 # Houdini Engine Unity
 /heu_session.txt
