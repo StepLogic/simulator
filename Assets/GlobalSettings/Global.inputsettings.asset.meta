@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/GlobalSettings/Global.inputsettings.asset.meta
 guid: 4270dd94ce32ff9408cfe51e6cd1c831
+========
+guid: 36d07e7adfce17541ad36b999254b7c3
+>>>>>>>> 190570a93758d4bafc9749e99f20375a41e336cc:Assets/HDRPDefaultResources/Foliage Diffusion Profile.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000

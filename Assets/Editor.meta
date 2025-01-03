@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Editor.meta
 guid: fffa9dbca0bdd2845bb8f085e2a9fee2
+========
+guid: ae5c25dce200503449af8fc3a9ec2e82
+>>>>>>>> 190570a93758d4bafc9749e99f20375a41e336cc:Assets/Editor/MapUI.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/GlobalSettings/PostProcessingVolumeProfile.asset.meta
 guid: b04333c3a6221cd4e963761e7abc6106
+========
+guid: 4270dd94ce32ff9408cfe51e6cd1c831
+>>>>>>>> 190570a93758d4bafc9749e99f20375a41e336cc:Assets/GlobalSettings/Global.inputsettings.asset.meta
 NativeFormatImporter:
   externalObjects: {}
   mainObjectFileID: 11400000
