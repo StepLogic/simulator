@@ -1,0 +1,14 @@
+[
+  {
+    "data": {
+      "id": "d060b806-a06d-4b8c-85ed-68ba8398e3ca",
+      "assetGuid": "d060b806-a06d-4b8c-85ed-68ba8398e3ca",
+      "name": "Drone",
+      "description": "Sample Drone",
+      "path": "BaseAssets/vehicles/d060b806-a06d-4b8c-85ed-68ba8398e3ca",
+      "type": "vehicles",
+      "createdAt": "2025-02-01T23:52:12.3667350Z",
+      "vehicle": "ground"
+    }
+  }
+]
