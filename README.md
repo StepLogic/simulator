@@ -1,4 +1,4 @@
-<h1 align="center">This project is based on the LG SVL</h1>
+<h1 align="center">This project is based on the LG-SVL Simulator</h1>
 <!-- 
 <div align="center">
 <a href="https://github.com/lgsvl/simulator/releases/latest">
