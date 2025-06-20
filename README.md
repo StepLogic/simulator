@@ -1,4 +1,4 @@
-<h1 align="center">This project is basde on the LG SVL</h1>
+<h1 align="center">This project is based on the LG SVL</h1>
 <!-- 
 <div align="center">
 <a href="https://github.com/lgsvl/simulator/releases/latest">
@@ -21,13 +21,13 @@
 
 ## Main Goal
 
-This project aimed at one thing  a less computationally expensive simulator for autonoumous navigation research
+This project aimed at one thing a less computationally expensive simulator for autonoumous navigation research
 
 ### Short Term Goals
 - [x] Remove dependency on WISE 
-- [ ] Add Approach to adding new assets
-- [ ] Migrate to more recent Unity Version
-- [ ] Update Python API
+- [x] Add Approach to adding new assets
+- [x] Migrate to more recent Unity Version
+- [ ] Update Python API 
 - [ ] Add HD Maps - Indoors + Outdoors
 - [ ] Add New Robots + Vehicles
 
@@ -51,10 +51,13 @@ All credits to the original creators ,if you find this project helpful cite thei
 
 ## Getting Started
 Things to note:
-  - Use Unity 2020.3f1
-  - feature/backup - holds the original master branch of the parent repo
-  - Download the original assets from [here](https://drive.google.com/drive/folders/10KX_VKcahLyV40mGoUWhrfjtE02IqOuq). Thanks the authors of [SORA_SVL](https://github.com/YuqiHuai/SORA-SVL)
-  - Create a folder name '~BaseAssets' and place all the files you downloaded and extracted here
+  - Use Unity 6000.0
+  - Download and extract [Assets.zip](https://mega.nz/file/zNoyiDSL#sy7UspQ03ev2uD9ryne4CtpHGGUjo1KrNunTiIkpcSE) to the assets directory
+  - Download and extract [Auxillairy.zip](https://mega.nz/file/fE5XFLBb#TfWIzhC7YaqVCATuaVJzP70b92Yc8MSoNIZ4Epl5B3A) to the root directory
+Special thanks to the authors of [SORA_SVL](https://github.com/YuqiHuai/SORA-SVL)
+  <!-- - Download the original assets from [here](https://drive.google.com/drive/folders/10KX_VKcahLyV40mGoUWhrfjtE02IqOuq). 
+  
+  - Create a folder name '~BaseAssets' and place all the files you downloaded and extracted here -->
 
 ### Running Unity 2020.3f1 on linux
 This an issue I faced oon running Unity 2020.3f1 on linux,where I had two blank error.
@@ -64,7 +67,8 @@ Assuming you have unity hub and Unity 2020.3f1 installed. To fix this issue,
   - Replace the 'Exec' field as follows `Exec=env DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 /opt/unityhub/unityhub %U`
 
 
-This project is not tested and notready for production but very helpful documentation can be found here [documentation website](https://race.ossdc.org/docs/archive/2020.03).
+This project is not tested and not ready for production but very helpful documentation can be found here [documentation website](https://race.ossdc.org/docs/archive/2020.03).
+
 Running the simulator with reasonable performance and frame rate (for perception related tasks) requires a high performance desktop. Below is the recommended system for running the simulator at high quality. We are currently working on performance improvements for a better experience. 
 
 **Recommended system:**
