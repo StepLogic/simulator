@@ -67,7 +67,7 @@
 # /Assets/Plugins/*
 /Assets/Prefabs/*
 /Assets/PreviewEnvironmentAssets/*
-/Assets/Resources/*
+# /Assets/Resources/*
 /Assets/Scenes/*
 /Assets/Shaders/*
 /Assets/Tests/*
