@@ -23,7 +23,15 @@ Shader "Simulator/PointCloud/HDRP/Compose"
 
     #pragma multi_compile _ _PC_TARGET_GBUFFER _PC_UNLIT_SHADOWS
     #pragma multi_compile _ LIGHT_LAYERS
-
+    #pragma multi_compile_fragment AREA_SHADOW_MEDIUM AREA_SHADOW_HIGH
+    // #include "Packages/com.unity.render-pipelines.high-definition/Runtime/Lighting/LightDefinition.cs.hlsl"
+    // #include "Packages/com.unity.render-pipelines.high-definition/Runtime/ShaderLibrary/ShaderVariables.hlsl"
+    #ifndef DEFAULT_LIGHT_LAYERS
+    #define DEFAULT_LIGHT_LAYERS 0xFFFFFFFF
+    #endif
+    #ifndef UNITY_PREV_MATRIX_M
+    #define UNITY_PREV_MATRIX_M unity_MatrixPreviousM
+    #endif
     #ifdef _PC_UNLIT_SHADOWS
         #define LIGHTLOOP_DISABLE_TILE_AND_CLUSTER
         #define HAS_LIGHTLOOP 

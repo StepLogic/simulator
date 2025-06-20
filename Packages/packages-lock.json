@@ -150,7 +150,7 @@
       }
     },
     "com.unity.render-pipelines.high-definition": {
-      "version": "17.3.0",
+      "version": "17.0.3",
       "depth": 0,
       "source": "builtin",
       "dependencies": {
