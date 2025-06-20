@@ -150,21 +150,18 @@
       }
     },
     "com.unity.render-pipelines.high-definition": {
-      "version": "17.3.0",
+      "version": "file:com.unity.render-pipelines.high-definition",
       "depth": 0,
-      "source": "builtin",
+      "source": "embedded",
       "dependencies": {
-        "com.unity.modules.video": "1.0.0",
-        "com.unity.modules.animation": "1.0.0",
-        "com.unity.modules.imageconversion": "1.0.0",
-        "com.unity.render-pipelines.core": "17.0.3",
-        "com.unity.shadergraph": "17.0.3",
-        "com.unity.visualeffectgraph": "17.0.3",
-        "com.unity.render-pipelines.high-definition-config": "17.0.3"
+        "com.unity.render-pipelines.core": "10.7.0",
+        "com.unity.shadergraph": "10.7.0",
+        "com.unity.visualeffectgraph": "10.7.0",
+        "com.unity.render-pipelines.high-definition-config": "10.7.0"
       }
     },
     "com.unity.render-pipelines.high-definition-config": {
-      "version": "17.0.3",
+      "version": "10.7.0",
       "depth": 1,
       "source": "builtin",
       "dependencies": {
