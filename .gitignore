@@ -31,6 +31,8 @@
 
 # Project specific
 /AssetBundles/
+/BaseAssets/
+
 /Assets/External/Environments/
 /Assets/External/Vehicles/
 /Assets/External/Sensors/
@@ -54,7 +56,31 @@
 /svlsimulator-*.zip
 /UserSettings/EditorUserSettings.asset*
 /BaseAssets/*
-/Assets/*
+# /Assets/*
+/Assets/Animations/*
+/Assets/Editor/*
+/Assets/Effects/*
+/Assets/GlobalSettings/*
+/Assets/HDRPDefaultResources/*
+/Assets/Materials/*
+/Assets/Models/*
+/Assets/Plugins/*
+/Assets/Prefabs/*
+/Assets/PreviewEnvironmentAssets/*
+/Assets/Resources/*
+/Assets/Scenes/*
+/Assets/Shaders/*
+/Assets/Tests/*
+/Assets/TextMesh Pro/*
+/Assets/UI/*
+
+*.meta
+*.fbx
+
+
+
+
+
 .idea/*
 
 # /~Constants
