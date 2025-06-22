@@ -262,7 +262,9 @@ namespace Simulator.Editor
 
 
                 CloudVehicles = allVehicles;
-                // Debug.Log(ret);
+                string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/External/Vehicles" });
+                LocalVehicles = guids.Select(g => AssetDatabase.GUIDToAssetPath(g)).ToList();
+
                 VehicleChoices = LocalVehicles.Select(prefabPath =>
                         new VehicleChoiceEntry
                         {
@@ -281,20 +283,10 @@ namespace Simulator.Editor
                                     display = "cloud: " + detailData.Name + "/" + config.Name
                                 }
                             ).ToList()
-                            ).ToList()
+                    ).ToList()
                     ;
-                // VehicleChoices = CloudVehicles
-                //     .Select(detailData => new VehicleChoiceEntry
-                //     {
-                //         cloudIdOrPrefabPath = detailData.Id,
-                //         vehicleDetailData = detailData,
-                //         display = "cloud: " + detailData.Name
-                //     })
-                //     .ToList();
-                //
-                string[] guids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/External/Vehicles" });
-                LocalVehicles = guids.Select(g => AssetDatabase.GUIDToAssetPath(g)).ToList();
 
+                
                 string idOrPath = null;
                 if (DeveloperSimulation.Vehicles != null) // get previously selected thing
                 {
