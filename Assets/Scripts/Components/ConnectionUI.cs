@@ -167,6 +167,7 @@ namespace Simulator.Web
         public void UpdateDropdown()
         {
             simulationData = simulationService.List().ToList();
+            
             offlineDropdown.ClearOptions();
             offlineDropdown.AddOptions(simulationData.Select(s => s.Name).ToList());
             offlineDropdown.value = 0;
