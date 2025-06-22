@@ -92,7 +92,7 @@ namespace Simulator.ScenarioEditor.Agents
                     progress.Report(this);
                 });
             }
-            assetModel = await LocalAssetsManager.GetAsset(BundleConfig.BundleTypes.Vehicle,StaticAssetType.vehicles, assetGuid, name, downloadProgress);
+            assetModel = AssetsManager.GetAsset(assetGuid);
             ScenarioManager.Instance.ReportAssetFinishedDownload(assetGuid);
             if (AcquirePrefab())
                 ScenarioManager.Instance.logPanel.EnqueueInfo($"Agent {name} has been downloaded.");

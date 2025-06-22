@@ -52,7 +52,6 @@ public static class JsonHelper
 
 public class StaticAssetsTable
 {
-  
     public Hashtable GUIDTable;
     public static string assetJsonPath="~Constants";
       public StaticAssetsTable()

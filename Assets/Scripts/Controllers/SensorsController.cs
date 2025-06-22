@@ -222,9 +222,8 @@ public class SensorsController : MonoBehaviour, ISensorsController, IMessageSend
                 }
                 else
                 {
-                    var dir = Path.Combine(LocalAssetsManager.localAssetsPath,StaticAssetType.plugins.ToString());
-                    // var dir = Path.Combine(Config.PersistentDataPath, "Sensors");
-                    var vfs = VfsEntry.makeRoot(dir);
+                    // var dir = Path.Combine(LocalAssetsManager.localAssetsPath,StaticAssetType.plugins.ToString());
+                    var vfs = VfsEntry.makeRoot(AssetsManager.GetAsset(item.Plugin.AssetGuid).LocalPath);
                     Config.CheckDir(vfs.GetChild(item.Plugin.AssetGuid), Config.LoadSensorPlugin);
                     if (Config.SensorTypeLookup.ContainsKey(item.Plugin.AssetGuid))
                     {

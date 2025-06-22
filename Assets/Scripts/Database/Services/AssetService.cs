@@ -20,7 +20,50 @@ namespace Simulator.Database.Services
                 return db.SingleOrDefault<AssetModel>(sql);
             }
         }
+        
+        public AssetModel GetByName(string name)
+        {
+            using (var db = DatabaseManager.Open())
+            {
+                var sql = Sql.Builder.Where("name = @0", name);
+                return db.SingleOrDefault<AssetModel>(sql);
+            }
+        }
+        public List<AssetModel> GetAllVehicles()
+        {
+            using (var db = DatabaseManager.Open())
+            {
+                var sql = Sql.Builder.Where("type = @0", "vehicle");
+                return db.Fetch<AssetModel>(sql);
+            }
+        }
+        public List<AssetModel> GetAllMaps()
+        {
+            using (var db = DatabaseManager.Open())
+            {
+                var sql = Sql.Builder.Where("type = @0", "map");
+                return db.Fetch<AssetModel>(sql);
+            }
+        }
+        public List<AssetModel> GetAllSensors()
+        {
+            using (var db = DatabaseManager.Open())
+            {
+                var sql = Sql.Builder.Where("type = @0", "sensor");
+                return db.Fetch<AssetModel>(sql);
+            }
+        }
+        public List<AssetModel> GetAllBridges()
+        {
+            using (var db = DatabaseManager.Open())
+            {
+                var sql = Sql.Builder.Where("type = @0", "bridge");
+                return db.Fetch<AssetModel>(sql) ?? new List<AssetModel>();
+                
+                
 
+            }
+        }
         public void Add(AssetModel asset)
         {
             using (var db = DatabaseManager.Open())

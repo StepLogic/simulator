@@ -16,6 +16,7 @@ using Simulator.Controllable;
 using Simulator.Database;
 using Simulator.Database.Services;
 using Simulator.Sensors;
+using Simulator.StaticAssets;
 using Simulator.Utilities;
 using UnityEditor;
 using UnityEngine;
@@ -98,6 +99,7 @@ namespace Simulator.Web
             Debug.Log(PersistentDataPath);
             PersistentDataPath += "-" + CloudAPI.GetInfo().version;
             AssetService = new AssetService();
+
             ParseConfigFile();
             if (!Application.isEditor)
             {
@@ -130,6 +132,8 @@ namespace Simulator.Web
 
             csservice.SetSimID(SimID);
             AssetBundle.UnloadAllAssetBundles(false);
+            AssetsManager.LoadDefaultAssets();
+            // AssetsManager.LoadDefaultAssets();
         }
 
         public static void RegenerateSimID()

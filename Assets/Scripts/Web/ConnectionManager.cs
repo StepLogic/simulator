@@ -66,7 +66,6 @@ public class ConnectionManager : MonoBehaviour
 
     public static ConnectionManager instance;
     public static CloudAPI API;
-    public static StaticAssetsTable staticAssetsTable;
     public SimulatorInfo simInfo;
     static int[] timeOutSequence = new[] { 1, 5, 15, 30 };
     ClientSettingsService service;
@@ -87,17 +86,7 @@ public class ConnectionManager : MonoBehaviour
         instance = this;
         service = new ClientSettingsService();
         ClientSettings settings = service.GetOrMake();
-        staticAssetsTable=new StaticAssetsTable();
         
-
-        // if (string.IsNullOrEmpty(Config.CloudProxy))
-        // {
-        //     API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID);
-        // }
-        // else
-        // {
-        //     API = new CloudAPI(new Uri(Config.CloudUrl), Config.SimID, new Uri(Config.CloudProxy));
-        // }
 
 #if UNITY_EDITOR
         EditorApplication.playModeStateChanged += HandlePlayMode;

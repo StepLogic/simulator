@@ -15,6 +15,7 @@ using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Simulator.Bridge;
 using Simulator.Database;
+using Simulator.Database.Services;
 using Simulator.StaticAssets;
 using Simulator.Web;
 using UnityEditor;
@@ -22,9 +23,11 @@ using UnityEngine;
 
 namespace Simulator.Editor
 {
+    
     public class DevelopmentSettingsWindow : EditorWindow
     {
-        
+        private static SensorsConfiguration DEFAULT_SENSOR_CONFIGURATION = JsonConvert.DeserializeObject<SensorsConfiguration>(
+            " {\n        \"IsOwned\": false,\n        \"VehicleId\": \"69c7e117-464f-4621-bc1a-2be28af53681\",\n   \"BridgePluginId\": null,\n        \"Bridge\": null,\n        \"Sensors\": [\n          {\n            \"Name\": \"Lidar Sensor\",\n            \"Parent\": null,\n            \"Type\": \"LidarSensor\",\n            \"Transform\": null,\n            \"Plugin\": {\n              \"Id\": \"63cee786-973b-4dff-acba-c2ee480e6658\",\n  \"Type\": \"LidarSensor\",\n              \"AssetGuid\": \"63cee786-973b-4dff-acba-c2ee480e6658\"\n            },\n            \"params\": null\n          },\n          {\n            \"Name\": \"Segmentation Camera Sensor\",\n            \"Parent\": null,\n            \"Type\": \"SegmentationCameraSensor\",\n            \"Transform\": null,\n            \"Plugin\": {\n              \"Id\": \"a87cf908-a379-4e1b-a669-6bb7a803d94a\",\n              \"Type\": \"SegmentationCameraSensor\",\n              \"AssetGuid\": \"a87cf908-a379-4e1b-a669-6bb7a803d94a\"\n            },\n            \"params\": null\n          }\n        ],\n        \"Id\": \"64ab7ce0-6f94-42a4-bd0e-ca1e8569c7f0\",\n        \"Name\": \"Segement Camera\",\n        \"Path\": null,\n        \"OwnerId\": \"25d0452d-3b4e-43af-a166-3af01f455e37\",\n        \"CreatedAt\": \"2022-03-14T07:27:02Z\",\n        \"UpdatedAt\": \"2022-03-14T07:27:02Z\"\n      }");
         public class VehicleChoiceEntry
         {
             public string cloudIdOrPrefabPath;
@@ -39,14 +42,17 @@ namespace Simulator.Editor
             public string version;
         }
         private List<VersionEntry> SimulatorVersions = null;
-        public static StaticAssetsTable assetsTable;
+        //public static StaticAssetsTable assetsTable;
+        public static AssetService assetService;
+        public static List<VehicleDetailData> allVehicles;
+
         private int versionIndex = -1;
         private List<VehicleDetailData> CloudVehicles = new List<VehicleDetailData>();
         private List<string> LocalVehicles = new List<string>();
         public  List<VehicleChoiceEntry> VehicleChoices=new List<VehicleChoiceEntry>();
         private DevelopmentSettingsAsset Settings;
         private SimulationData DeveloperSimulation = null;
-
+        
         private VehicleData EgoVehicle => DeveloperSimulation.Vehicles?[0];
 
         // private CloudAPI API;
@@ -59,15 +65,31 @@ namespace Simulator.Editor
         private bool VehicleSetup = false;
         private bool NPCSelectEnable = false;
         private float SaveAssetTime = float.MaxValue;
-
+        // public List<VehicleDetailData>
         private bool linked = true;
         private bool updateVehicleDetails = true;
         private string[] Bridges = new string[] { };
+        
 
         [MenuItem("Simulator/Development Settings...", false, 50)]
         public static void Open()
         {
-            assetsTable = new StaticAssetsTable();
+            // assetsTable = new StaticAssetsTable();
+            assetService = new AssetService();
+            allVehicles = AssetsManager.LoadVehicles().Select(r => new VehicleDetailData
+                
+            {
+                Id = r.AssetGuid,
+                Name = r.Name,
+                CreatedAt = DateTime.Parse(r.DateAdded),
+                UpdatedAt = DateTime.Parse(r.DateAdded),
+                AssetGuid = r.AssetGuid,
+                SensorsConfigurations = new List<SensorsConfiguration> { DEFAULT_SENSOR_CONFIGURATION }.ToArray(),
+                Path = r.LocalPath
+                    
+            }).ToList();;
+            // allVehicles=
+
             var window = GetWindow<DevelopmentSettingsWindow>();
             window.titleContent = new GUIContent("Development Settings");
             window.Show();
@@ -139,9 +161,7 @@ namespace Simulator.Editor
         }
 
         bool updating = false;
-
-       
-
+        
         // List<VehicleChoiceEntry> VehicleChoices =>
         //                      // LocalVehicles.Select(prefabPath =>
         //                      // new VehicleChoiceEntry
@@ -186,22 +206,22 @@ namespace Simulator.Editor
                 }
                 catch { }
 
-                if (DeveloperSimulation.Cluster == null)
-                {
-                    DeveloperSimulation.Cluster = new ClusterData()
-                    {
-                        Name = "DeveloperSettingsDummy",
-                        Instances = new[]
-                        {
-                            new InstanceData
-                            {
-                                HostName="dummy.developer.settings",
-                                Ip = new []{ "127.0.0.1" },
-                                MacAddress="00:00:00:00:00:00"
-                            }
-                        }
-                    };
-                }
+                // if (DeveloperSimulation.Cluster == null)
+                // {
+                //     DeveloperSimulation.Cluster = new ClusterData()
+                //     {
+                //         Name = "DeveloperSettingsDummy",
+                //         Instances = new[]
+                //         {
+                //             new InstanceData
+                //             {
+                //                 HostName="dummy.developer.settings",
+                //                 Ip = new []{ "127.0.0.1" },
+                //                 MacAddress="00:00:00:00:00:00"
+                //             }
+                //         }
+                //     };
+                // }
 
                 // if (string.IsNullOrEmpty(Config.CloudProxy))
                 // {
@@ -228,11 +248,20 @@ namespace Simulator.Editor
                     return;
                 }
 
-                assetsTable = new StaticAssetsTable();
-                var ret = assetsTable.GetLibrary(StaticAssetType.vehicles).Select(asset =>
-                    JsonConvert.DeserializeObject<VehicleDetailData>(asset["data"].ToString()));
+                // assetsTable = new StaticAssetsTable();
+                // var ret = assetsTable.GetLibrary(StaticAssetType.vehicles).Select(asset =>
+                //     JsonConvert.DeserializeObject<VehicleDetailData>(asset["data"].ToString()));
+                //
+                // var vehicleList = ret.ToList();
+                // string json = JsonConvert.SerializeObject(vehicleList, Formatting.Indented);
+                //
+                //
+                // string filePath = "test.json";
+                // File.WriteAllText(filePath, json);
+                //
 
-                CloudVehicles = ret.ToList();
+
+                CloudVehicles = allVehicles;
                 // Debug.Log(ret);
                 VehicleChoices = LocalVehicles.Select(prefabPath =>
                         new VehicleChoiceEntry
@@ -712,42 +741,21 @@ namespace Simulator.Editor
             if (DeveloperSimulation.Vehicles == null)
                 return;
 
-            var pluginLibrary = assetsTable.GetLibrary(StaticAssetType.plugins)
-                .Select(asset => {
-                    try {
-                        return JsonConvert.DeserializeObject<PluginDetailData>(
-                            asset["data"]?.ToString() ?? string.Empty
-                        );
-                    }
-                    catch (JsonException) {
-                        return null;
-                    }
-                })
-                .Where(p => p != null);
 
-            var bridgeLibrary = pluginLibrary.Where(p => p?.Category == "bridge");
+            var bridgeLibrary = assetService.GetAllBridges()?.Select(p => new PluginDetailData
+            {
+                AssetGuid = p.AssetGuid,
+                Category = "Bridge",
+                Type = String.Concat(p.Name.Split(" "))
+            });
 
             if (!EgoVehicle.Id.EndsWith(".prefab"))
             {
                 try
                 {
                     var selection = VehicleChoices[CurrentVehicleIndex];
-                    // vehicle list does not give us sensor data, so we have to get it later.
-                    // I do not want to query each vehicle individually and I can't block the UI, so
-                    // we do it after a change was made to the settings in this fire and forget async function
-                    var asset =
-                        assetsTable.GetByIdOrName(selection.cloudIdOrPrefabPath, true, StaticAssetType.vehicles)?
-                            ["data"]?.ToString();
-                    var data = JsonConvert.DeserializeObject<VehicleDetailData>(
-                        asset
-                        );
-                        // .Select(asset =>
-                        // {
-                        //     return JsonConvert.DeserializeObject<VehicleDetailData>(asset["data"].ToString());
-                        // })
-                        // .FirstOrDefault(d => d != null);
+                    var data = allVehicles.Find(r=>r.Id == selection.cloudIdOrPrefabPath);
                     var selectedConfig = data.SensorsConfigurations?.FirstOrDefault(c => c.Id == selection.configId);
-                    // selectedConfig.Sensors=selectedConfig?.Sensors??data.Sensors;
                     if (selectedConfig == null)
                     {
                         data.Sensors = data.Sensors;
@@ -778,6 +786,7 @@ namespace Simulator.Editor
                             data.Bridge.ConnectionString = EgoVehicle.Bridge.ConnectionString;
                         }
                     }
+                    
                     DeveloperSimulation.Vehicles = new VehicleData[] { data.ToVehicleData() };
 
                     // splice in fetched data (containing extended data like bridge) for matching id
@@ -794,9 +803,14 @@ namespace Simulator.Editor
             {
                 try
                 {
-                    var sensorsLibrary = pluginLibrary.Where(p => p.Category == "sensor");
-
-                    foreach (var sensor in EgoVehicle.Sensors)
+                    
+                    var sensorsLibrary = assetService.GetAllSensors().Select(p => new PluginDetailData
+                                                     {
+                                                         AssetGuid = p.AssetGuid,
+                                                         Id = p.AssetGuid,
+                                                         Category = "Bridge",
+                                                         Type = String.Concat(p.Name.Split(" "))
+                                                     });                    foreach (var sensor in EgoVehicle.Sensors)
                     {
                         if (sensor.Plugin == null)
                         {

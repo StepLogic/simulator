@@ -69,16 +69,19 @@ namespace Simulator.Api.Commands
                 {
                     var agents = SimulatorManager.Instance.AgentManager;
                     GameObject agentGO = null;
-                    var results = ConnectionManager.staticAssetsTable
-                        .GetByIdOrName(name, true, StaticAssetType.vehicles);
+                    var results = AssetsManager.GetAssetByName(name);
                     if(results == null)
                     {
                         api.SendError(this, "Agent not found");
                         return;
                     }
 
-                    VehicleDetailData vehicleData =
-                        JsonConvert.DeserializeObject<VehicleDetailData>(results["data"]?.ToString());
+                    VehicleDetailData vehicleData = new VehicleDetailData
+                    {
+                        Id = results.AssetGuid,
+
+                    };
+                        // JsonConvert.DeserializeObject<VehicleDetailData>(results["data"]?.ToString());
                     // var vehicleDataDetails = results["data"];
 
 
@@ -143,7 +146,7 @@ namespace Simulator.Api.Commands
                     else
                     {
                         // var assetModel = await DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicleData.AssetGuid, vehicleData.Name);
-                        var assetModel = await LocalAssetsManager.GetAsset(BundleConfig.BundleTypes.Vehicle,StaticAssetType.vehicles ,vehicleData.AssetGuid, vehicleData.Name);
+                        var assetModel = AssetsManager.GetAsset(vehicleData.AssetGuid);
                         config.Prefab = Loader.LoadVehicleBundle(assetModel.LocalPath);
                     }
 

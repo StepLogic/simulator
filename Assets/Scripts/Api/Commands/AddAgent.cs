@@ -76,18 +76,19 @@ namespace Simulator.Api.Commands
                 {
                     var agents = SimulatorManager.Instance.AgentManager;
                     GameObject agentGO = null;
-                    var results = ConnectionManager.staticAssetsTable
-                        .GetByIdOrName(name, true, StaticAssetType.vehicles);
+                    var results = AssetsManager.GetAssetByName(name);
                     if(results == null)
                     {
                         api.SendError(this, "Agent not found");
                         return;
                     }
 
-                    VehicleDetailData vehicleData =
-                        JsonConvert.DeserializeObject<VehicleDetailData>(results["data"]?.ToString());
-                    // var vehicleDataDetails = results["data"];
-
+                    VehicleDetailData vehicleData = new VehicleDetailData
+                    {
+                        SensorsConfigurations = new List<SensorsConfiguration>().ToArray(),
+                        AssetGuid = results.AssetGuid,
+                        Name = results.Name,
+                    };
 
                     // VehicleDetailData vehicleData =JsonUtility.FromJson<VehicleDetailData>(vehicleDataDetails.ToString());
                     //
@@ -150,7 +151,7 @@ namespace Simulator.Api.Commands
                     else
                     {
                         // var assetModel = await DownloadManager.GetAsset(BundleConfig.BundleTypes.Vehicle, vehicleData.AssetGuid, vehicleData.Name);
-                        var assetModel = await LocalAssetsManager.GetAsset(BundleConfig.BundleTypes.Vehicle,StaticAssetType.vehicles ,vehicleData.AssetGuid, vehicleData.Name);
+                        var assetModel = AssetsManager.GetAsset(vehicleData.AssetGuid);
                         config.Prefab = Loader.LoadVehicleBundle(assetModel.LocalPath);
                     }
 
@@ -159,41 +160,7 @@ namespace Simulator.Api.Commands
                         throw new Exception($"failed to acquire ego prefab");
                     }
 
-                    var downloads = new List<Task>();
-                    List<SensorData> sensorsToDownload = new List<SensorData>();
-                    ConcurrentDictionary<Task, string> assetDownloads = new ConcurrentDictionary<Task, string>();
 
-                    // if (config.Sensors != null)
-                    // {
-                    //     foreach (var plugin in config.Sensors)
-                    //     {
-                    //         if (plugin.Plugin.AssetGuid != null && sensorsToDownload.FirstOrDefault(s => s.Plugin.AssetGuid == plugin.Plugin.AssetGuid) == null)
-                    //         {
-                    //             sensorsToDownload.Add(plugin);
-                    //         }
-                    //     }
-                    // }
-
-                    // if (config.BridgeData != null)
-                    // {
-                    //     var pluginTask = LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Bridge,StaticAssetType.plugins, config.BridgeData.AssetGuid, config.BridgeData.Name);
-                    //     downloads.Add(pluginTask);
-                    //     assetDownloads.TryAdd(pluginTask, config.BridgeData.Type);
-                    // }
-
-                    // foreach (var sensor in sensorsToDownload)
-                    // {
-                    //     var pluginTask = LocalAssetManager.GetAsset(BundleConfig.BundleTypes.Sensor,StaticAssetType.plugins, sensor.Plugin.AssetGuid,
-                    //         sensor.Name);
-                    //     downloads.Add(pluginTask);
-                    //     assetDownloads.TryAdd(pluginTask, sensor.Type);
-                    // }
-
-                    // await Task.WhenAll(downloads);
-                    // foreach (var download in downloads)
-                    // {
-                    //     assetDownloads.TryRemove(download, out _);
-                    // }
 
                     agentGO = agents.SpawnAgent(config);
 

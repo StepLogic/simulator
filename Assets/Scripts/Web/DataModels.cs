@@ -123,6 +123,7 @@ namespace Simulator.Web
         public string Fmu { get; set; }
         public string BridgePluginId { get; set; }
         public VehicleType VehicleType { get; set; } // New field for vehicle type
+        public string Path { get; set; } // New field for path
 
         public VehicleData ToVehicleData()
         {
@@ -137,7 +138,8 @@ namespace Simulator.Web
                 Bridge = Bridge,
                 Sensors = Sensors,
                 SensorsConfigurations = SensorsConfigurations,
-                VehicleType = VehicleType // Include the vehicle type in the conversion
+                VehicleType = VehicleType, // Include the vehicle type in the conversion
+                Path = Path
             };
         }
     }

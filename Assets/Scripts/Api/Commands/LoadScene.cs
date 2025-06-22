@@ -33,30 +33,21 @@ namespace Simulator.Api.Commands
         private async Task LoadMap(JSONNode args, string userMapId, int? seed = null)
         {
             var api = ApiManager.Instance;
-            var result = ConnectionManager.staticAssetsTable.GetByIdOrName(userMapId, true, StaticAssetType.maps);
-            var mapDataDetails = result["data"];
+            var result = AssetsManager.GetAsset(userMapId);
+            // var mapDataDetails = result["data"];
             Debug.Log($"Loading map: {result} {userMapId}");
             // MapDetailData mapData = new MapDetailData(
             //     Id=
             //     );
-            MapDetailData mapData = JsonConvert.DeserializeObject<MapDetailData>(mapDataDetails?.ToString());
+            MapDetailData mapData = new MapDetailData
+            {
+                AssetGuid = result.AssetGuid,
+                Name = result.Name,
+                Id = result.AssetGuid
+            };
             
-            //     new MapDetailData
-            //     Id = mapDataDetails["id"].ToString(),
-            //     Name = mapDataDetails["name"].ToString(),
-            //     Description = mapDataDetails["description"].ToString(),
-            //     AssetGuid = mapDataDetails["assetGuid"].ToString(),
-            //     IsShared = bool.Parse(mapDataDetails["isShared"].ToString()),
-            //     IsFavored = bool.Parse(mapDataDetails["isFavored"].ToString()),
-            //     IsOwned = bool.Parse(mapDataDetails["isOwned"].ToString()),
-            //     OwnerId = mapDataDetails["ownerId"].ToString(),
-            //     Version = mapDataDetails["version"]?.ToString(),
-            //     AccessType = mapDataDetails["accessType"].ToString(),
-            //     SupportedPlatforms = mapDataDetails["supportedPlatforms"]?.ToString(),
-            //     Hdmaps = mapDataDetails["hdmaps"]?.ToString()
-            // };
             Debug.Log($"Loading map: {mapData.AssetGuid}");
-            var ret = await LocalAssetsManager.GetAsset(BundleConfig.BundleTypes.Environment,StaticAssetType.maps, mapData.AssetGuid, mapData.Name);
+            var ret = AssetsManager.GetAsset(result.AssetGuid);
             Debug.Log($"Asset Loaded: {ret.LocalPath}");
             api.StartCoroutine(LoadMapAssets(this, mapData, ret.LocalPath, userMapId, seed));
         }

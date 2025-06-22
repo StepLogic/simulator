@@ -104,36 +104,7 @@ namespace Simulator.Web
         {
             if (statusText == null || linkButton == null || statusButtonIcon == null || statusButtonText == null || linkButtonText == null || statusButton == null)
                 return; // fix for editor stop playmode null
-
-            // switch (status)
-            // {
-            //     case ConnectionManager.ConnectionStatus.Connecting:
-            //         statusText.text = message;
-            //         unlinkButton.interactable = false;
-            //         linkButton.gameObject.SetActive(false);
-            //         statusButtonIcon.color = offlineColor;
-            //         offlineDropdown.gameObject.SetActive(false);
-            //         offlineStartButton.gameObject.SetActive(false);
-            //         VSEButton.gameObject.SetActive(false);
-            //         CloudTypeText.text = $"URL: {ConnectionManager.API?.CloudType}";
-            //         break;
-            //     case ConnectionManager.ConnectionStatus.Connected:
-            //         statusText.text = "";
-            //         statusButtonText.text = "Online";
-            //         statusMenuButtonText.text = "Go Offline";
-            //         statusButtonIcon.color = offlineColor;
-            //         linkButtonText.text = "LINK TO CLOUD";
-            //         unlinkButton.interactable = false;
-            //         linkButton.gameObject.SetActive(true);
-            //         offlineDropdown.gameObject.SetActive(false);
-            //         offlineStartButton.gameObject.SetActive(false);
-            //         VSEButton.gameObject.SetActive(false);
-            //         CloudTypeText.text = $"URL: {ConnectionManager.API?.CloudType}";
-                //     break;
-                // case ConnectionManager.ConnectionStatus.Offline:
-                    statusText.text = message ?? "Go Online to start new simulation or run previous simulations while being Offline";
-                    // statusButtonText.text = "Offline";
-                    // statusMenuButtonText.text = "Go Online";
+                statusText.text = message ?? "Go Online to start new simulation or run previous simulations while being Offline";
                 statusButtonIcon.color = offlineColor;
                 unlinkButton.interactable = true;
                 linkButton.gameObject.SetActive(false);
@@ -142,8 +113,6 @@ namespace Simulator.Web
                 VSEButton.gameObject.SetActive(false);
                 UpdateDropdown();
                 CloudTypeText.text = $"OFFLINE ({ConnectionManager.API?.CloudType})";
-                    // break;
-                // case ConnectionManager.ConnectionStatus.Online:
                 statusButtonText.text = "Ready!";
                 statusMenuButtonText.text = "Go Offline";
                 statusButtonIcon.color = onlineColor;

@@ -128,21 +128,28 @@ namespace Simulator.ScenarioEditor.Managers
                 //Debug.Log("SVL:initalized");
             if (IsInitialized)
                 return;
-            var library =  await Task.Run(() =>ConnectionManager.staticAssetsTable.GetLibrary(StaticAssetType.maps));
+            // var library =  await Task.Run(() =>ConnectionManager.staticAssetsTable.GetLibrary(StaticAssetType.maps));
 
+            var library = AssetsManager.LoadMaps();
             var assetService = new AssetService();
             var mapsInDatabase = assetService.List(BundleConfig.BundleTypes.Environment);
             var cachedMaps = mapsInDatabase as AssetModel[] ?? mapsInDatabase.ToArray();
             // Debug.Log(library);
             foreach (var mapDetailData in library)
             {
-                var detailData=mapDetailData["data"];
+                var detailData=new MapDetailData
+                {
+                  Id  = mapDetailData.AssetGuid,
+                  Name = mapDetailData.Name,
+                  AssetGuid = mapDetailData.AssetGuid,
+                  Description = mapDetailData.Name
+                } ;
                 // Debug.Log(detailData);
                 // Debug.Log($"{detailData["name"]}");
                 // TODO: Fix here
-                var newMap = new MapMetaData((string)detailData["id"], (string)detailData["name"], (string)detailData["assetGuid"])
+                var newMap = new MapMetaData((string)detailData.Id, (string)detailData.Name, (string)detailData.AssetGuid)
                 {
-                    assetModel = cachedMaps.FirstOrDefault(cachedMap => cachedMap.AssetGuid == (string)detailData["assetGuid"])
+                    assetModel = cachedMaps.FirstOrDefault(cachedMap => cachedMap.AssetGuid == (string)detailData.AssetGuid)
                 };
                 
                 // Debug.Log($"Assets GUID {newMap.guid}");
@@ -298,9 +305,7 @@ namespace Simulator.ScenarioEditor.Managers
             {
                 loadingProcess?.Update($"Downloading {p.Item1} {p.Item2:F}%.");
             });
-            map.assetModel =
-                await LocalAssetsManager.GetAsset(BundleConfig.BundleTypes.Environment,StaticAssetType.maps, map.assetGuid, map.name,
-                    progressUpdate);
+            map.assetModel = AssetsManager.GetAsset(map.assetGuid);
             ScenarioManager.Instance.ReportAssetFinishedDownload(map.assetGuid);
         }
 

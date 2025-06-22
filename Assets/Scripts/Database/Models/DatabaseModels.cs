@@ -18,7 +18,7 @@ namespace Simulator.Database
         public string Type { get; set; }
         public string Name { get; set; }
         public string LocalPath { get; set; }
-
+        public bool IsDefault { get; set; }
         public string DateAdded { get; set; }
     }
 
