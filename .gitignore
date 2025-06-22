@@ -32,6 +32,7 @@
 # Project specific
 /AssetBundles/
 /BaseAssets/
+/DefaultAssets/*
 
 /Assets/External/Environments/
 /Assets/External/Vehicles/
