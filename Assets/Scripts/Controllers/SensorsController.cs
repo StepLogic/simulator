@@ -166,17 +166,9 @@ public class SensorsController : MonoBehaviour, ISensorsController, IMessageSend
 
     public void SetupSensors(SensorData[] sensors)
     {
-        var network = Loader.Instance.Network;
-        if (sensors != null && !network.IsClient)
+        if (sensors != null)
         {
             InstantiateSensors(sensors);
-            if (network.IsMaster)
-            {
-                if (network.Master.State == SimulationState.Running)
-                    DistributeSensors();
-                else
-                    network.Master.StateChanged += MasterOnStateChanged;
-            }
         }
     }
 

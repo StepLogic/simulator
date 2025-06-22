@@ -90,56 +90,6 @@ namespace Simulator.Api.Commands
                         Name = results.Name,
                     };
 
-                    // VehicleDetailData vehicleData =JsonUtility.FromJson<VehicleDetailData>(vehicleDataDetails.ToString());
-                    //
-                    // var sensorsJson = vehicleDataDetails["sensors"];
-                    // SensorData[] sensorDatas= null;
-                    // if (sensorsJson != null)
-                    // {
-                    //     var sensorsJsonString = sensorsJson.ToString();
-                    //     sensorsJsonString = "{\"Items\":" + sensorsJsonString + "}";
-                    //     sensorDatas = JsonHelper.FromJson<SensorData>(sensorsJsonString);
-                    // }
-                    //
-                    // SensorsConfiguration[] sensorsConfigurations = null;
-                    // var sensorsConfigurationsJson = vehicleDataDetails["sensorsConfigurations"];
-                    // if (sensorsConfigurationsJson != null)
-                    // {  var sensorsConfigurationsJsonString= sensorsConfigurationsJson.ToString();
-                    //     sensorsConfigurationsJsonString = "{\"Items\":" + sensorsConfigurationsJsonString + "}";
-                    //     sensorsConfigurations = JsonHelper.FromJson<SensorsConfiguration>(sensorsConfigurationsJsonString);
-                    // }
-                    //
-                    // BridgeData bridge = null;
-                    // var bridgesJson = vehicleDataDetails["bridge"];
-                    // if (bridgesJson != null)
-                    // {
-                    //     var bridgesJsonString=bridgesJson.ToString();
-                    //     // sensorsJson = "{\"Items\":" + sensorsJson + "}";
-                    //     bridge = JsonUtility.FromJson<BridgeData>(bridgesJsonString);
-                    // }
-                    // VehicleDetailData vehicleData =JsonUtility.FromJson<VehicleDetailData>(vehicleDataDetails.ToString());
-                    // VehicleDetailData vehicleData = new VehicleDetailData
-                    // {
-                    //     Id = vehicleDataDetails["id"].ToString(),
-                    //     Name = vehicleDataDetails["name"].ToString(),
-                    //     Description = vehicleDataDetails["description"]?.ToString(),
-                    //     AssetGuid = vehicleDataDetails["assetGuid"]?.ToString(),
-                    //     IsShared = bool.Parse(vehicleDataDetails["isShared"]?.ToString()),
-                    //     IsFavored = bool.Parse(vehicleDataDetails["isFavored"]?.ToString()),
-                    //     IsOwned = bool.Parse(vehicleDataDetails["isOwned"]?.ToString()),
-                    //     OwnerId = vehicleDataDetails["ownerId"]?.ToString(),
-                    //     Version = vehicleDataDetails["version"]?.ToString(),
-                    //     AccessType = vehicleDataDetails["accessType"]?.ToString(),
-                    //     // CreatedAt = DateTime.Parse(vehicleDataDetails["createdAt"]?.ToString()),
-                    //     // UpdatedAt = DateTime.Parse(vehicleDataDetails["updatedAt"]?.ToString()),
-                    //     // Vehicle specific fields
-                    //     Fmu = vehicleDataDetails["fmu"]?.ToString(),
-                    //     BridgePluginId = null, // This would come from the specific configuration
-                    //     SensorsConfigurations = sensorsConfigurations,
-                    //     // These would typically be populated based on the selected configuration
-                    //     Bridge = bridge,
-                    //     Sensors = sensorDatas
-                    // };
                     var config = new AgentConfig(vehicleData.ToVehicleData());
                     config.Position = position;
                     config.Rotation = Quaternion.Euler(rotation);

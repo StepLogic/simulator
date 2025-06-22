@@ -17,6 +17,7 @@ using Simulator.Network.Core.Messaging;
 using Simulator.Network.Shared;
 using Simulator.Bridge;
 using System.IO;
+using Simulator.Web;
 using VirtualFileSystem;
 
 /// <summary>
@@ -148,21 +149,7 @@ public class AgentManager : MonoBehaviour
         {
             controller.AgentSensorsController = sensorsController;
         }
-
-        // //Add required components for distributing rigidbody from master to clients
-        // var network = Loader.Instance.Network;
-        // if (network.IsClusterSimulation)
-        // {
-        //     HierarchyUtilities.ChangeToUniqueName(go);
-        //
-        //     //Add the rest required components for cluster simulation
-        //     ClusterSimulationUtilities.AddDistributedComponents(go);
-        //     if (network.IsClient)
-        //     {
-        //         controller?.DisableControl();
-        //     }
-        // }
-
+        
         BridgeClient bridgeClient = null;
         if (config.BridgeData != null)
         {
@@ -208,6 +195,44 @@ public class AgentManager : MonoBehaviour
         return go;
     }
 
+    public void  AddSensorsToAgent(GameObject agent,List<SensorData> sensors)
+    {
+
+        var controller = agent.GetComponent<IAgentController>();
+        // if (controller == null)
+        // {
+        //     Debug.LogWarning($"{nameof(IAgentController)} implementation not found on the {config.Name} vehicle. This vehicle can't be used as an ego vehicle.");
+        // }
+        // else
+        // {
+        //     controller.Config = config;
+        //     controller.Config.AgentGO = go;
+        //     ActiveAgents.Add(controller.Config);
+        //     controller.GTID = ++SimulatorManager.Instance.GTIDs;
+        //     controller.Config.GTID = controller.GTID;
+        // }
+        //
+        // var lane = go.AddComponent<VehicleLane>();
+        //
+        // var baseLink = go.GetComponentInChildren<BaseLink>();
+        // if (baseLink == null)
+        // {
+        //     baseLink = new GameObject("BaseLink").AddComponent<BaseLink>();
+        //     baseLink.transform.SetParent(go.transform, false);
+        // }
+
+        var sensorsController = agent.GetComponent<ISensorsController>() ?? agent.AddComponent<SensorsController>();
+        if (controller != null)
+        {
+            controller.AgentSensorsController = sensorsController;
+        }
+        
+        sensorsController.SetupSensors(sensors.ToArray());
+        // controller?.Init();
+    }
+
+    
+    
     /// <summary>
     /// Spawns multiple agents in the simulation environment based on the provided configurations.
     /// </summary>
