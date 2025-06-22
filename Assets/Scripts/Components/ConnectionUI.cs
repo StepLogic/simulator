@@ -5,8 +5,10 @@
  *
  */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using NUnit.Framework;
 using Simulator.Database.Services;
 using UnityEngine;
 using UnityEngine.UI;
@@ -135,7 +137,34 @@ namespace Simulator.Web
 
         public void UpdateDropdown()
         {
-            simulationData = simulationService.List().ToList();
+            // simulationData = simulationService.List().ToList();
+            simulationData =new List<SimulationData>();
+           simulationData.Add(  new SimulationData
+           {
+               Version = "1.0.0",
+               Name = "API",
+               ApiOnly = true,
+               Interactive = true,
+               Headless = false,
+               TimeOfDay = DateTime.Now,
+               Rain = 0.0f,
+               Fog = 0.0f,
+               Wetness = 0.0f,
+               // Cluster = 
+               Cloudiness = 0.0f,
+               Damage = 0.0f,
+               Seed = null,
+               UseTraffic = false,
+               UseBicyclists = false,
+               UsePedestrians = false,
+               Map = null,
+               Vehicles = null,
+               Cluster = null,
+               Template = null,
+               TestReportId = null,
+               NPCs = new Config.NPCAssetData[0],
+               Peds = new Config.PedAssetData[0]
+           });
             offlineDropdown.ClearOptions();
             offlineDropdown.AddOptions(simulationData.Select(s => s.Name).ToList());
             offlineDropdown.value = 0;
@@ -179,10 +208,10 @@ namespace Simulator.Web
         public void OnOfflineStartButtonClicked()
         {
             Loader.Instance.StartSimulation(simulationData[selectedSim]);
-            if (simulationData[selectedSim].ApiOnly)
-            {
+            // if (simulationData[selectedSim].ApiOnly)
+            // {
                 offlineStopButton.gameObject.SetActive(true);
-            }
+            // }
         }
 
         public void OnOfflineStopButtonClicked()

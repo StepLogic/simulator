@@ -118,7 +118,7 @@ namespace Simulator
         {
             Name = simulation.Name;
             Clusters = simulation.Cluster != null && simulation.Cluster.Instances.Length > 1 ? simulation.Cluster.Instances.SelectMany(i => i.Ip).ToArray() : new string[] { };
-            ClusterName = simulation.Cluster.Name;
+            ClusterName = "DummyCluster";
             ApiOnly = simulation.ApiOnly;
             Headless = simulation.Headless;
             Interactive = simulation.Interactive;
