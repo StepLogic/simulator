@@ -968,7 +968,14 @@ namespace Simulator.Editor
                         RunPlayerBuild(Target, PlayerFolder, DevelopmentPlayer);
 
                         assetBundlesLocation = Path.Combine(PlayerFolder, "AssetBundles");
-                        var folder = Directory.CreateDirectory(Path.Combine(PlayerFolder, "ExtraAssets")); 
+                        Directory.CreateDirectory(Path.Combine(PlayerFolder, "ExtraAssets")); 
+                        Directory.CreateDirectory(Path.Combine(PlayerFolder, "DefaultAssets")); 
+                        foreach (string file in Directory.GetFiles("DefaultAssets"))
+                        {
+                            string fileName = Path.GetFileName(file);
+                            string destFile = Path.Combine(Path.Combine(PlayerFolder, "DefaultAssets"), fileName);
+                            File.Copy(file, destFile, true);
+                        }
                     }
 
                     BuildQueued = true;

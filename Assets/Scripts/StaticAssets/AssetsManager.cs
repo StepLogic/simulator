@@ -17,7 +17,7 @@ namespace Simulator.StaticAssets
     
     public static class AssetsManager
     {
-        public static string DefaultAssetsDirectory = "Assets/DefaultAssets";
+        public static string DefaultAssetsDirectory = "DefaultAssets";
         public static string ExtraAssetsDirectory = "ExtraAssets";
         static AssetService assetService = new AssetService();
         
@@ -62,7 +62,6 @@ namespace Simulator.StaticAssets
                {
                    Debug.Log(e);
                    Debug.Log(asset);
-                   // throw;
                }
 
            }
@@ -101,39 +100,45 @@ namespace Simulator.StaticAssets
         
         public static void LoadSensors()
         {
-            string [] assets = Directory.GetFiles(ExtraAssetsDirectory);
-            foreach (string asset in assets) 
+            if(Directory.Exists(ExtraAssetsDirectory))
             {
-               
-                ZipFile assetZip = new ZipFile(Path.Combine(DefaultAssetsDirectory,asset));
-                Manifest manifest;
-                ZipEntry entry = assetZip.GetEntry("manifest.json");
-                using (var ms = assetZip.GetInputStream(entry))
+                string[] assets = Directory.GetFiles(ExtraAssetsDirectory)
+                    .Where(file => !file.EndsWith(".meta"))
+                    .ToArray();
+                foreach (string asset in assets)
                 {
-                    int streamSize = (int)entry.Size;
-                    byte[] buffer = new byte[streamSize];
-                    streamSize = ms.Read(buffer, 0, streamSize);
-                    manifest = Newtonsoft.Json.JsonConvert.DeserializeObject<Manifest>(Encoding.UTF8.GetString(buffer));
-                }
-                if(manifest != null)
-                {
-                    var found = assetService.Get(manifest.assetGuid);  //check if asset in database
-                    if (found != null)
+
+                    ZipFile assetZip = new ZipFile(Path.Combine(DefaultAssetsDirectory, asset));
+                    Manifest manifest;
+                    ZipEntry entry = assetZip.GetEntry("manifest.json");
+                    using (var ms = assetZip.GetInputStream(entry))
                     {
-                        var model = new AssetModel()
+                        int streamSize = (int)entry.Size;
+                        byte[] buffer = new byte[streamSize];
+                        streamSize = ms.Read(buffer, 0, streamSize);
+                        manifest = Newtonsoft.Json.JsonConvert.DeserializeObject<Manifest>(
+                            Encoding.UTF8.GetString(buffer));
+                    }
+
+                    if (manifest != null)
+                    {
+                        var found = assetService.Get(manifest.assetGuid); //check if asset in database
+                        if (found != null)
                         {
-                            AssetGuid = manifest.assetGuid,
-                            Type = manifest.assetType,
-                            Name = manifest.assetName,
-                            IsDefault = false,
-                            LocalPath = asset,
-                            DateAdded = DateTime.UtcNow.ToString()
-                        };
-                        assetService.Add(model);
+                            var model = new AssetModel()
+                            {
+                                AssetGuid = manifest.assetGuid,
+                                Type = manifest.assetType,
+                                Name = manifest.assetName,
+                                IsDefault = false,
+                                LocalPath = asset,
+                                DateAdded = DateTime.UtcNow.ToString()
+                            };
+                            assetService.Add(model);
+                        }
                     }
                 }
             }
-
         }
 
     }
