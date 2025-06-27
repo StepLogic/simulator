@@ -36,9 +36,7 @@ namespace Simulator.Api.Commands
             var result = AssetsManager.GetAsset(userMapId);
             // var mapDataDetails = result["data"];
             Debug.Log($"Loading map: {result} {userMapId}");
-            // MapDetailData mapData = new MapDetailData(
-            //     Id=
-            //     );
+            
             MapDetailData mapData = new MapDetailData
             {
                 AssetGuid = result.AssetGuid,
@@ -46,9 +44,9 @@ namespace Simulator.Api.Commands
                 Id = result.AssetGuid
             };
             
-            Debug.Log($"Loading map: {mapData.AssetGuid}");
+            // Debug.Log($"Loading map: {mapData.AssetGuid}");
             var ret = AssetsManager.GetAsset(result.AssetGuid);
-            Debug.Log($"Asset Loaded: {ret.LocalPath}");
+            // Debug.Log($"Asset Loaded: {ret.LocalPath}");
             api.StartCoroutine(LoadMapAssets(this, mapData, ret.LocalPath, userMapId, seed));
         }
 
@@ -149,7 +147,7 @@ namespace Simulator.Api.Commands
             api.CurrentSceneName = map.Name;
             api.CurrentScene = userMapId;
             sourceCommand.Executed?.Invoke(sourceCommand);
-            api.SendResult(sourceCommand);
+            api.SendResult(sourceCommand,JSONNode.Parse("{}"));
         }
 
         public async void Execute(JSONNode args)

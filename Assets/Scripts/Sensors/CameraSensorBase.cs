@@ -475,25 +475,34 @@ namespace Simulator.Sensors
             return false;
         }
 
-        public string GetImage()
+        public byte[] GetImage(int width,int height)
         {
             CheckTexture();
             RenderCamera();
-            var readback = AsyncGPUReadback.Request(FinalRenderTarget.UiTexture, 0, TextureFormat.RGBA32);
-            readback.WaitForCompletion();
+            // var readback = AsyncGPUReadback.Request(FinalRenderTarget.UiTexture, 0, TextureFormat.RGBA32);
+            // readback.WaitForCompletion();
+            //
+            // if (readback.hasError)
+            // {
+            //     Debug.Log("Failed to read GPU texture");
+            //     // return new byte[10000];
+            // }
+            //
+            // Debug.Assert(readback.done);
+            // var data = readback.GetData<byte>();
+            var scaledRT = RenderTexture.GetTemporary(width, height,0, FinalRenderTarget.UiTexture.format);
+        
+            // 2. Blit (copy and scale) the original render target content to the new smaller one
+            Graphics.Blit(FinalRenderTarget, scaledRT);
 
-            if (readback.hasError)
-            {
-                Debug.Log("Failed to read GPU texture");
-                return "";
-            }
-
-            Debug.Assert(readback.done);
-            var data = readback.GetData<byte>();
-            var bytes = new byte[data.Length];
-            data.CopyTo(bytes);
-            var base64Image = Convert.ToBase64String(bytes);
-            return base64Image;
+            // 3. Set the active render texture to the scaled one for reading
+            RenderTexture.active = scaledRT;
+            Texture2D tempTex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            // tempTex.LoadRawTextureData(data); // Or populate from RGBA data
+            tempTex.ReadPixels(new Rect(0, 0,width,height), 0, 0);
+            tempTex.Apply(); // Apply changes to the texture
+            byte[] encodedBytes = ImageConversion.EncodeToJPG(tempTex, 90);
+            return encodedBytes;
         }
 
         public override void OnVisualize(Visualizer visualizer)
