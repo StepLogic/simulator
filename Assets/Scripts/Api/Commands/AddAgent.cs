@@ -76,7 +76,7 @@ namespace Simulator.Api.Commands
                 {
                     var agents = SimulatorManager.Instance.AgentManager;
                     GameObject agentGO = null;
-                    var results = AssetsManager.GetAssetByName(name);
+                    var results = AssetsManager.GetAsset(name);
                     if(results == null)
                     {
                         api.SendError(this, "Agent not found");
@@ -88,6 +88,9 @@ namespace Simulator.Api.Commands
                         SensorsConfigurations = new List<SensorsConfiguration>().ToArray(),
                         AssetGuid = results.AssetGuid,
                         Name = results.Name,
+                        Path = results.LocalPath,
+                        Bridge = null,
+                        Id = results.AssetGuid,
                     };
 
                     var config = new AgentConfig(vehicleData.ToVehicleData());

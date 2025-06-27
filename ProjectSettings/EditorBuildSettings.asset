@@ -11,9 +11,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ScenarioEditor.unity
     guid: 5f89b6c8f8bb5ab4190e02c78fddf152
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/AssetManager.unity
     guid: c70d27d59f4436e97b789521777c6a60
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 4270dd94ce32ff9408cfe51e6cd1c831,
       type: 2}
+  m_UseUCBPForAssetBundles: 0

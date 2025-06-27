@@ -16,6 +16,7 @@ using Simulator.StaticAssets;
 using Simulator.Database;
 using ICSharpCode.SharpZipLib.Zip;
 using Newtonsoft.Json;
+using Simulator.Database.Services;
 
 namespace Simulator.Api.Commands
 {
@@ -46,8 +47,8 @@ namespace Simulator.Api.Commands
                 agents.AddSensorsToAgent(agents.CurrentActiveAgent, sensors);
                 AssignSensorUids(agents.CurrentActiveAgent);
 
-                var assetPath = AssetsManager.GetAssetByName(sensorName)?.LocalPath;
-                api.SendResult(this, new JSONString(assetPath ?? string.Empty));
+                // var assetPath = AssetsManager.GetAssetByName(sensorName)?.LocalPath;
+                api.SendResult(this, new JSONString(string.Empty));
             }
             catch (Exception e)
             {
@@ -70,6 +71,7 @@ namespace Simulator.Api.Commands
 
         private Manifest LoadSensorManifest(string sensorName, ApiManager api)
         {
+
             var results = AssetsManager.GetAssetByName(sensorName);
             if (results == null)
             {

@@ -27,20 +27,12 @@ public interface IAgentController : ITriggerAgent
     float AccelInput { get; set; }
     float SteerInput { get; set; }
     float BrakeInput { get; set; }
-    
-    float ThrottleInput { get; set; }
-    float YawInput { get; set; }
-    float RollInput { get; set; }
-
-    float PitchInput { get; set; }
-
     event Action<IAgentController> SensorsChanged;
 
     void ResetPosition();
     void ResetSavedPosition(Vector3 pos, Quaternion rot);
     void Init();
 
-    // Optional methods with default empty implementations
     void ApplyControl(bool sticky, float steering, float acceleration);
     void DisableControl();
 }

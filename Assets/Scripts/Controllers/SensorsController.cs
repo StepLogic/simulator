@@ -182,6 +182,9 @@ public class SensorsController : MonoBehaviour, ISensorsController, IMessageSend
         var Controller = GetComponent<IAgentController>();
         var requested = sensors.ToList();
         var baseLink = transform.GetComponentInChildren<BaseLink>();
+        Debug.Log("Got the following");
+        Debug.Log(baseLink);
+        Debug.Log(requested);
 
         while (requested.Count > 0)
         {
@@ -215,10 +218,26 @@ public class SensorsController : MonoBehaviour, ISensorsController, IMessageSend
                 else
                 {
                     // var dir = Path.Combine(LocalAssetsManager.localAssetsPath,StaticAssetType.plugins.ToString());
-                    var vfs = VfsEntry.makeRoot(AssetsManager.GetAsset(item.Plugin.AssetGuid).LocalPath);
-                    Config.CheckDir(vfs.GetChild(item.Plugin.AssetGuid), Config.LoadSensorPlugin);
+                    Debug.Log("Attemping to create virtual");
+                    // Debug.Log(baseLink);
+                    // Debug.Log(requested);
+                    // string path= AssetsManager.GetAsset(item.Plugin.AssetGuid)?.LocalPath;
+                    // string path_base = path.Split("/")[0];
+                    // var vfs = VfsEntry.makeRoot(path_base);
+                    // Debug.Log($"Created virtual file {path_base}");
+                    // Config.CheckDir(vfs.GetChild(item.Plugin.AssetGuid), Config.LoadSensorPlugin);
+                    Config.LoadSensorPluginFromZip(AssetsManager.GetAsset(item.Plugin.AssetGuid)?.LocalPath);
+                    // Debug.Log("Checked virtual files");
+                    // Debug.Log(item.Plugin.AssetGuid);
+                    // Debug.Log(Config.SensorTypeLookup);
+                    // Debug.Log($"Logging Sensor Lookup: {item.Plugin.AssetGuid}");
+                    foreach (KeyValuePair<string,SensorBase> kvp in Config.SensorTypeLookup)
+                    {
+                        Debug.Log($"{kvp.Key} {kvp.Value}");
+                    }
                     if (Config.SensorTypeLookup.ContainsKey(item.Plugin.AssetGuid))
                     {
+                        Debug.Log("Attempting sensor type lookup");
                         prefab = Config.SensorTypeLookup[item.Plugin.AssetGuid]?.gameObject;
                     }
                 }
@@ -227,7 +246,7 @@ public class SensorsController : MonoBehaviour, ISensorsController, IMessageSend
                 {
                     throw new Exception($"Issue loading sensor type {type} for gameobject {gameObject.name} check logs");
                 }
-
+                Debug.Log("Attempting to create sensor");
                 var sensor = CreateSensor(gameObject, parentObject, prefab, item, baseLink);
                 var sensorBase = sensor.GetComponent<SensorBase>();
                 sensorBase.Name = name;

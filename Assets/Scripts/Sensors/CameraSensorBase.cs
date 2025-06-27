@@ -319,41 +319,41 @@ namespace Simulator.Sensors
         protected void RenderCamera()
         {
             var cmd = CommandBufferPool.Get();
-            // var hd = HDCamera.GetOrCreate(SensorCamera);
-            //
-            // if (renderTarget.IsCube && !HDAdditionalCameraData.hasCustomRender)
-            // {
-            //     // HDRP renders cubemap as multiple separate images, each with different exposure.
-            //     // Locking exposure will force it to use the same value for all faces, removing inconsistencies.
-            //     // hd.LockExposure();
-            //     SensorCamera.stereoSeparation = 0f;
-            //     SensorCamera.RenderToCubemap(renderTarget, faceMask, Camera.MonoOrStereoscopicEye.Left);
-            //     hd.UnlockExposure();
-            // }
-            // else
-            // {
-            //     SensorCamera.Render();
-            // }
-            //
-            // if (Distorted)
-            // {
-            //     if (Fisheye)
-            //     {
-            //         LensDistortion.UnifiedProjectionDistort(cmd, renderTarget, DistortedHandle);
-            //     }
-            //     else
-            //     {
-            //         LensDistortion.PlumbBobDistort(cmd, renderTarget, DistortedHandle);
-            //     }
-            //
-            //     cmd.SetGlobalVector(ScreenSizeProperty, new Vector4(Width, Height, 1.0f / Width, 1.0f / Height));
-            //     var ctx = new PostProcessPassContext(cmd, hd, DistortedHandle);
-            //     SimulatorManager.Instance.Sensors.PostProcessSystem.RenderLateForSensor(ctx, this);
-            // }
-            //
-            // FinalRenderTarget.BlitTo2D(cmd, hd);
-            // HDRPUtilities.ExecuteAndClearCommandBuffer(cmd);
-            // CommandBufferPool.Release(cmd);
+            var hd = HDCamera.GetOrCreate(SensorCamera);
+            
+            if (renderTarget.IsCube)
+            {
+                // HDRP renders cubemap as multiple separate images, each with different exposure.
+                // Locking exposure will force it to use the same value for all faces, removing inconsistencies.
+                // hd.LockExposure();
+                SensorCamera.stereoSeparation = 0f;
+                SensorCamera.RenderToCubemap(renderTarget, faceMask, Camera.MonoOrStereoscopicEye.Left);
+                // hd.UnlockExposure();
+            }
+            else
+            {
+                SensorCamera.Render();
+            }
+            
+            if (Distorted)
+            {
+                if (Fisheye)
+                {
+                    LensDistortion.UnifiedProjectionDistort(cmd, renderTarget, DistortedHandle);
+                }
+                else
+                {
+                    LensDistortion.PlumbBobDistort(cmd, renderTarget, DistortedHandle);
+                }
+            
+                cmd.SetGlobalVector(ScreenSizeProperty, new Vector4(Width, Height, 1.0f / Width, 1.0f / Height));
+                var ctx = new PostProcessPassContext(cmd, hd, DistortedHandle);
+                SimulatorManager.Instance.Sensors.PostProcessSystem.RenderLateForSensor(ctx, this);
+            }
+            
+            FinalRenderTarget.BlitTo2D(cmd, hd);
+            HDRPUtilities.ExecuteAndClearCommandBuffer(cmd);
+            CommandBufferPool.Release(cmd);
         }
 
         void CheckCapture()
@@ -473,6 +473,27 @@ namespace Simulator.Sensors
             }
 
             return false;
+        }
+
+        public string GetImage()
+        {
+            CheckTexture();
+            RenderCamera();
+            var readback = AsyncGPUReadback.Request(FinalRenderTarget.UiTexture, 0, TextureFormat.RGBA32);
+            readback.WaitForCompletion();
+
+            if (readback.hasError)
+            {
+                Debug.Log("Failed to read GPU texture");
+                return "";
+            }
+
+            Debug.Assert(readback.done);
+            var data = readback.GetData<byte>();
+            var bytes = new byte[data.Length];
+            data.CopyTo(bytes);
+            var base64Image = Convert.ToBase64String(bytes);
+            return base64Image;
         }
 
         public override void OnVisualize(Visualizer visualizer)

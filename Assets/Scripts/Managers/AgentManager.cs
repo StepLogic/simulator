@@ -221,12 +221,13 @@ public class AgentManager : MonoBehaviour
         //     baseLink.transform.SetParent(go.transform, false);
         // }
 
-        var sensorsController = agent.GetComponent<ISensorsController>() ?? agent.AddComponent<SensorsController>();
+        var sensorsController = agent.AddComponent<SensorsController>();
         if (controller != null)
         {
             controller.AgentSensorsController = sensorsController;
         }
-        
+        // Debug.Log(sensorsController);
+        // Debug.Log(sensors);
         sensorsController.SetupSensors(sensors.ToArray());
         // controller?.Init();
     }

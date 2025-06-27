@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
+using ICSharpCode.SharpZipLib.Zip;
 using Simulator.Api;
 using Simulator.Bridge;
 using Simulator.Controllable;
@@ -147,11 +149,13 @@ namespace Simulator.Web
 
         public static void CheckDir(VfsEntry dir, AssetLoadFunc loadFunc)
         {
+            
+            // Debug.Log($"Directory  {dir}");
             if (dir == null)
             {
                 return;
             }
-
+            // Debug.Log($"Directory  {dir}  manifest  {dir.Find("manifest.json")}");
             var manifestFile = dir.Find("manifest.json");
             if (manifestFile != null && manifestFile.IsFile)
             {
@@ -334,6 +338,7 @@ namespace Simulator.Web
 
         public static void LoadSensorPlugin(Manifest manifest, VfsEntry dir)
         {
+            Debug.Log($"{dir.ToString()}");
 #if UNITY_EDITOR
             if (EditorPrefs.GetBool("Simulator/Developer Debug Mode", false) == true)
             {
@@ -371,10 +376,13 @@ namespace Simulator.Web
                 }
             }
 #endif
+            Debug.Log($"Sensor Type {SensorTypeLookup.ContainsKey(manifest.assetGuid)}");
+            // Debug.Log($"Sensor Type {SensorTypeLookup.ContainsKey(manifest.assetGuid)}");
             if (SensorTypeLookup.ContainsKey(manifest.assetGuid))
             {
                 return;
             }
+
 
             if (manifest.assetFormat != BundleConfig.Versions[BundleConfig.BundleTypes.Sensor])
             {
@@ -385,7 +393,7 @@ namespace Simulator.Web
             {
                 return;
             }
-
+            Debug.Log($"{manifest.assetName} Loading Sensor ");
             Assembly pluginSource = LoadAssembly(dir, $"{manifest.assetName}.dll");
             foreach (Type ty in pluginSource.GetTypes())
             {
@@ -425,6 +433,147 @@ namespace Simulator.Web
             {
                 SensorTypeLookup.Add(manifest.assetGuid, pluginBase);
             }
+        }
+        public static void LoadSensorPluginFromZip(string pluginPath)
+        {
+            
+            ZipFile assetZip = new ZipFile(pluginPath);
+            Manifest manifest;
+            ZipEntry entry = assetZip.GetEntry("manifest.json");
+            using (var ms = assetZip.GetInputStream(entry))
+            {
+                int streamSize = (int)entry.Size;
+                byte[] buffer = new byte[streamSize];
+                streamSize = ms.Read(buffer, 0, streamSize);
+                manifest = Newtonsoft.Json.JsonConvert.DeserializeObject<Manifest>(Encoding.UTF8.GetString(buffer));
+                
+#if UNITY_EDITOR
+            if (EditorPrefs.GetBool("Simulator/Developer Debug Mode", false) == true)
+            {
+                if (File.Exists(Path.Combine(BundleConfig.ExternalBase, "Sensors", manifest.assetName, $"{manifest.assetName}.prefab")))
+                {
+ 
+                    Debug.LogWarning($"Loading {manifest.assetName} ({manifest.assetGuid}) in Developer Debug Mode. If you wish to use this sensor plugin from WISE, disable Developer Debug Mode in Simulator->Developer Debug Mode or remove the sensor from Assets/External/Sensors");
+                    var path = Path.Combine(BundleConfig.ExternalBase, "Sensors", manifest.assetName, $"{manifest.assetName}.prefab");
+                    var prefab = (GameObject)AssetDatabase.LoadAssetAtPath(path, typeof(GameObject));
+                    if (prefab == null)
+                    {
+                        Debug.LogWarning("prefab is null for " + path);
+                    }
+                    SensorPrefabs.Add(prefab.GetComponent<SensorBase>());
+                    var sensorConfig = SensorTypes.GetConfig(prefab.GetComponent<SensorBase>());
+                    sensorConfig.AssetGuid = manifest.assetGuid;
+                    Sensors.Add(sensorConfig);
+                    LoadedAssets.Add(manifest);
+                    if (!SensorTypeLookup.ContainsKey(manifest.assetGuid))
+                    {
+                        SensorTypeLookup.Add(manifest.assetGuid, prefab.GetComponent<SensorBase>());
+                    }
+
+                    var pluginType = prefab.GetComponent<SensorBase>().GetDataBridgePlugin();
+                    if (pluginType != null)
+                    {
+                        var sensorBridgePlugin = Activator.CreateInstance(pluginType) as ISensorBridgePlugin;
+                        foreach (var kv in BridgePlugins.All)
+                        {
+                            sensorBridgePlugin.Register(kv.Value);
+                        }
+                    }
+
+                    return;
+                }
+            }
+#endif
+            Debug.Log($"Sensor Type {SensorTypeLookup.ContainsKey(manifest.assetGuid)}");
+            // Debug.Log($"Sensor Type {SensorTypeLookup.ContainsKey(manifest.assetGuid)}");
+            if (SensorTypeLookup.ContainsKey(manifest.assetGuid))
+            {
+                return;
+            }
+
+
+            if (manifest.assetFormat != BundleConfig.Versions[BundleConfig.BundleTypes.Sensor])
+            {
+                throw new Exception($"Manifest version mismatch, expected {BundleConfig.Versions[BundleConfig.BundleTypes.Sensor]}, got {manifest.assetFormat}");
+            }
+
+            if (Sensors.FirstOrDefault(s => s.AssetGuid == manifest.assetGuid) != null)
+            {
+                return;
+            }
+            Debug.Log($"{manifest.assetName} Loading Sensor ");
+
+            ZipEntry dllEntry = assetZip.GetEntry($"{manifest.assetName}.dll"); // or whatever your DLL is named
+
+            Assembly pluginSource;
+            using (var rs = assetZip.GetInputStream(dllEntry))
+            {
+                int dllStreamSize = (int)dllEntry.Size;
+                byte[] dllBuffer = new byte[dllStreamSize];
+    
+                dllStreamSize = rs.Read(dllBuffer, 0, dllStreamSize); // Use dllBuffer, not buffer
+                pluginSource = Assembly.Load(dllBuffer); // Load dllBuffer, not buffer
+            }
+
+            foreach (Type ty in pluginSource.GetTypes())
+            {
+                if (typeof(ISensorBridgePlugin).IsAssignableFrom(ty) && !ty.IsAbstract)
+                {
+                    var sensorBridgePlugin = Activator.CreateInstance(ty) as ISensorBridgePlugin;
+                    foreach (var kv in BridgePlugins.All)
+                    {
+                        sensorBridgePlugin.Register(kv.Value);
+                    }
+                }
+            }
+
+            string platform = SystemInfo.operatingSystemFamily == OperatingSystemFamily.Windows ? "windows" : "linux";
+ 
+            Debug.Log($"{manifest.assetName} Loading Sensor ");
+            ZipEntry pluginEntry = assetZip.GetEntry($"{manifest.assetGuid}_sensor_main_{platform}");
+            AssetBundle pluginBundle;
+            using (var rs = assetZip.GetInputStream(pluginEntry))
+            {
+                pluginBundle = AssetBundle.LoadFromStream(rs);
+            }
+
+            var pluginAssets = pluginBundle.GetAllAssetNames();
+
+
+            try
+            {
+                ZipEntry textureEntry = assetZip.GetEntry($"{manifest.assetGuid}_sensor_main_{platform}");
+                AssetBundle textureBundle;
+                using (var rs = assetZip.GetInputStream(textureEntry))
+                {
+                    textureBundle = AssetBundle.LoadFromStream(rs, 1 << 20);
+                    if (!AssetBundle.GetAllLoadedAssetBundles().Contains(textureBundle))
+                    {
+                        textureBundle.LoadAllAssets();
+                    }
+
+                    ;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.Log(e);
+
+            }
+
+
+            SensorBase pluginBase = pluginBundle.LoadAsset<GameObject>(pluginAssets[0]).GetComponent<SensorBase>();
+            SensorConfig config = SensorTypes.GetConfig(pluginBase);
+            config.AssetGuid = manifest.assetGuid;
+            Sensors.Add(config);
+            SensorPrefabs.Add(pluginBase);
+            LoadedAssets.Add(manifest);
+            if (!SensorTypeLookup.ContainsKey(manifest.assetGuid))
+            {
+                SensorTypeLookup.Add(manifest.assetGuid, pluginBase);
+            }
+            }
+        
         }
 
         public static void LoadControllablePlugin(Manifest manifest, VfsEntry dir)

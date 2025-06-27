@@ -46,10 +46,10 @@ namespace Simulator.Api.Commands
                     return;
                 }
 
-                var steering = control["yaw"].AsFloat;
+                var steering = control["steering"].AsFloat;
                 var throttle = control["throttle"].AsFloat;
-                var braking = control["roll"].AsFloat;
-                
+                var braking = control["braking"].AsFloat;
+
                 vc.ApplyControl(sticky, steering, throttle - braking);
 
                 var reverse = control["reverse"].AsBool;

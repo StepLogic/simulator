@@ -70,8 +70,7 @@ namespace Simulator
             else
 #endif
             {
-                //TODO Change this
-                // /home/kojogyaase/.config/unity3d/LGElectronics/SVLSimulator-2021.3/Vehicles/4258ce91-44c1-4c39-876c-a3858d663710
+
                 AssetBundle = vehicleData?.Path ?? Path.Combine(AssetsManager.ExtraAssetsDirectory,vehicleData.AssetGuid);
             }
             // Debug.Log(vehicleData.Sensors);

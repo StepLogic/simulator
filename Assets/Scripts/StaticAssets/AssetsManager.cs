@@ -88,10 +88,10 @@ namespace Simulator.StaticAssets
             return assetService.Get(assetGuid);
 
         }
-        public static AssetModel GetAssetByName(string assetGuid)
+        public static AssetModel GetAssetByName(string name)
         {
             assetService = new AssetService();
-            return assetService.Get(assetGuid);
+            return assetService.GetByName(name);
 
         }
 

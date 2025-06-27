@@ -950,7 +950,7 @@ namespace Simulator.Editor
                     Running = false;
                     if(BuildSuccessful && !BuildPlayer)
                     {
-                        BuildCompletePopup.Init();
+                        // BuildCompletePopup.Init();
                     }
                 }
 

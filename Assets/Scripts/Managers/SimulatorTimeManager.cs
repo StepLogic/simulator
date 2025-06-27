@@ -115,14 +115,14 @@ public class SimulatorTimeManager : IMessageReceiver, IMessageSender
             Time.fixedDeltaTime = 0.01f / unityTimeScale;
         }
 
-        //Try to distribute this time scale if there is time manager instance set in the simulator manager
-        var network = Loader.Instance.Network;
-        if (instance == null || !network.IsMaster) return;
-        var message = MessagesPool.Instance.GetMessage(4);
-        message.Content.PushFloat(Time.timeScale);
-        message.AddressKey = instance.Key;
-        message.Type = DistributedMessageType.ReliableOrdered;
-        instance.BroadcastMessage(message);
+        // //Try to distribute this time scale if there is time manager instance set in the simulator manager
+        // var network = Loader.Instance.Network;
+        // if (instance == null || !network.IsMaster) return;
+        // var message = MessagesPool.Instance.GetMessage(4);
+        // message.Content.PushFloat(Time.timeScale);
+        // message.AddressKey = instance.Key;
+        // message.Type = DistributedMessageType.ReliableOrdered;
+        // // instance.BroadcastMessage(message);
     }
     
     /// <inheritdoc/>

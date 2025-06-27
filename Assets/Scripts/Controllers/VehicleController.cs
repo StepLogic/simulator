@@ -3,12 +3,12 @@
  *
  * This software contains code licensed as described in LICENSE.
  *
- * This file contains the vehicle model
  */
 
 using UnityEngine;
 using System.Collections.Generic;
 using Simulator.Api;
+
 public class VehicleController : AgentController
 {
     private IVehicleDynamics Dynamics;
@@ -42,8 +42,6 @@ public class VehicleController : AgentController
 
     public void FixedUpdate()
     {
-        
-        //vehicle model
         UpdateInputAPI();
 
         if (Time.fixedDeltaTime > 0)

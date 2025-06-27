@@ -41,13 +41,6 @@ public abstract class AgentController : MonoBehaviour, IAgentController
 
     public virtual float AccelInput { get; set; }
     public virtual float SteerInput { get; set; }
-    
-    public virtual float ThrottleInput { get; set; }
-    public virtual float YawInput { get; set; }
-    public virtual float RollInput { get; set; }
-
-    public virtual float PitchInput { get; set; }
-
     public virtual float BrakeInput { get; set; }
 
     public ISensorsController AgentSensorsController
