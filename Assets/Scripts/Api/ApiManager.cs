@@ -230,18 +230,18 @@ namespace Simulator.Api
                     }
 
                     string message = Encoding.UTF8.GetString(messageBytes);
-                    UnityEngine. Debug.Log($"Received message: {message}");
+                    // UnityEngine. Debug.Log($"Received message: {message}");
                     ProcessMessage(message);
                 }
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"Error handling client messages: {ex.Message}");
+                // UnityEngine.Debug.LogError($"Error handling client messages: {ex.Message}");
             }
             finally
             {
                 CleanupPipeConnection();
-                UnityEngine.Debug.Log("Client disconnected from pipe");
+                // UnityEngine.Debug.Log("Client disconnected from pipe");
             }
         }
 
@@ -259,7 +259,7 @@ namespace Simulator.Api
                     bytesRead = pipeServer.Read(lengthBytes, totalBytesRead, lengthBytes.Length - totalBytesRead);
                     if (bytesRead == 0) // End of stream, client disconnected
                     {
-                        UnityEngine.Debug.LogWarning("Pipe read 0 bytes, client likely disconnected during length read.");
+                        // UnityEngine.Debug.LogWarning("Pipe read 0 bytes, client likely disconnected during length read.");
                         return null;
                     }
                     totalBytesRead += bytesRead;
@@ -358,7 +358,9 @@ namespace Simulator.Api
                 {
                     // pipeReader?.Dispose(); // Not needed for byte mode
                     // pipeWriter?.Dispose(); // Not needed for byte mode
+                    
                     pipeServer?.Disconnect(); // Disconnect the pipe to allow a new connection
+                    // Reset();
                 }
                 catch (Exception ex)
                 {
@@ -463,16 +465,16 @@ namespace Simulator.Api
 
         public void SendError(ICommand source, string message)
         {
-            if (Loader.Instance.Network.IsClient)
-            {
-                var distributedMessage = MessagesPool.Instance.GetMessage(4 + BytesStack.GetMaxByteCount(message));
-                distributedMessage.AddressKey = Key;
-                distributedMessage.Content.PushString(message);
-                distributedMessage.Content.PushEnum<MessageType>((int)MessageType.Error);
-                distributedMessage.Type = DistributedMessageType.ReliableOrdered;
-                BroadcastMessage(distributedMessage);
-                return;
-            }
+            // if (Loader.Instance.Network.IsClient)
+            // {
+            //     var distributedMessage = MessagesPool.Instance.GetMessage(4 + BytesStack.GetMaxByteCount(message));
+            //     distributedMessage.AddressKey = Key;
+            //     distributedMessage.Content.PushString(message);
+            //     distributedMessage.Content.PushEnum<MessageType>((int)MessageType.Error);
+            //     distributedMessage.Type = DistributedMessageType.ReliableOrdered;
+            //     BroadcastMessage(distributedMessage);
+            //     return;
+            // }
 
             SendError(message);
         }
@@ -557,9 +559,9 @@ namespace Simulator.Api
             }
         }
 
-        public async Task Reset()
+        public void Reset()
         {
-            await SimulatorManager.Instance.AnalysisManager.AnalysisSave();
+            // await SimulatorManager.Instance.AnalysisManager.AnalysisSave();
 
             Events.Clear();
             Agents.Clear();
@@ -594,17 +596,19 @@ namespace Simulator.Api
             CurrentTime = 0.0;
             CurrentFrame = 0;
 
-            SimulatorManager.SetTimeScale(0.0f);
+            // SimulatorManager.SetTimeScale(0.0f);
 
             Resources.UnloadUnusedAssets();
 #if UNITY_EDITOR
             UnityEditor.EditorUtility.UnloadUnusedAssetsImmediate();
 #endif
+            // SimulatorManager.SetTimeScale(this.TimeScale);
         }
 
         public void AddCollision(GameObject obj, GameObject other, Collision collision = null)
         {
-            if (!Collisions.Contains(obj) || (collision != null && collision.gameObject.layer == roadLayer))
+            // !Collisions.Contains(obj) || 
+            if ((collision != null && collision.gameObject.layer == roadLayer))
             {
                 return;
             }
@@ -836,28 +840,30 @@ namespace Simulator.Api
                 var msg = new JSONObject();
                 msg["events"] = events;
 
-                SendResult(msg);
 
-                SimulatorManager.SetTimeScale(0.0f);
-                return;
+
+                SendJson(msg);
+                // SendResult(msg);
+                //
+                // SimulatorManager.SetTimeScale(0.0f);
+                // return;
             }
 
             if (ApiLock.IsUnlocked && Time.timeScale != 0.0f)
             {
-                if (FrameLimit != 0 && CurrentFrame >= FrameLimit)
+                // if (FrameLimit != 0 && CurrentFrame >= FrameLimit)
+                // {
+                //     SimulatorManager.SetTimeScale(0.0f);
+                //     SendResult();
+                // }
+                // else
+                // {
+                CurrentTime += Time.fixedDeltaTime;
+                CurrentFrame += 1;
+                //
+                if (!String.IsNullOrEmpty(CurrentSceneId))
                 {
-                    SimulatorManager.SetTimeScale(0.0f);
-                    SendResult();
-                }
-                else
-                {
-                    CurrentTime += Time.fixedDeltaTime;
-                    CurrentFrame += 1;
-
-                    if (!String.IsNullOrEmpty(CurrentSceneId))
-                    {
                         SimulatorManager.Instance.PhysicsUpdate();
-                    }
                 }
             }
         }

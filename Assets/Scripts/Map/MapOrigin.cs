@@ -50,8 +50,40 @@ namespace Simulator.Map
 
         [HideInInspector]
         public string TimeZoneString;
-        public TimeZoneInfo TimeZone => string.IsNullOrEmpty(TimeZoneSerialized) ? TimeZoneInfo.Local : TimeZoneInfo.FromSerializedString(TimeZoneSerialized);
+        public TimeZoneInfo TimeZone 
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(TimeZoneSerialized))
+                    return TimeZoneInfo.Local;
+            
+                // Validate the serialized string format
+                if (!IsValidSerializedTimeZone(TimeZoneSerialized))
+                {
+                    return TimeZoneInfo.Local;
+                }
+            
+                try
+                {
+                    return TimeZoneInfo.FromSerializedString(TimeZoneSerialized);
+                }
+                catch (Exception ex) when (ex is InvalidTimeZoneException || 
+                                           ex is ArgumentException)
+                {
+                    // Clear the corrupted data
+                    TimeZoneSerialized = null;
+                    return TimeZoneInfo.Local;
+                }
+            }
+        }
 
+        private bool IsValidSerializedTimeZone(string serialized)
+        {
+            // Basic validation - serialized timezone strings typically start with timezone ID
+            return !string.IsNullOrWhiteSpace(serialized) && 
+                   serialized.Length > 10 && 
+                   !serialized.Contains('\0');
+        }
         [HideInInspector]
         public bool IgnoreNPCVisible = false; // TODO fix this disabled for now in SpawnManager
         public bool IgnoreNPCSpawnable = false;

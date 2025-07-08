@@ -623,10 +623,9 @@ public class SimulatorManager : MonoBehaviour
     {
         if (Time.timeScale == 0) // prevents random frames during init
             return;
-
         CurrentTime += Time.fixedDeltaTime;
         CurrentFrame += 1;
-
+        
         if (!IsAPI && !Loader.Instance.Network.IsClient)
         {
             PhysicsUpdate();
@@ -644,9 +643,9 @@ public class SimulatorManager : MonoBehaviour
 
     public void PhysicsUpdate()
     {
-        //Client applications does not perform physics updates
-        if (Loader.Instance.Network.IsClient)
-            return;
+        // //Client applications does not perform physics updates
+        // if (Loader.Instance.Network.IsClient)
+        //     return;
         NPCManager.PhysicsUpdate();
         PedestrianManager.PhysicsUpdate();
     }

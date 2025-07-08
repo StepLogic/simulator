@@ -672,7 +672,7 @@ public class UIManager : MonoBehaviour
         UpdatePauseButton(timeManager.TimeScaleSemaphore.Locks);
     }
 
-    private void ContinueSimulation()
+    public void ContinueSimulation()
     {
         StopSimPanel.SetActive(false);
         if (!paused)

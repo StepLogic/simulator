@@ -14,16 +14,11 @@ namespace Simulator.Api.Commands
     {
         public string Name => "simulator/reset";
 
-        private static async Task ResetAsync(Reset sourceCommand)
-        {
-            var api = ApiManager.Instance;
-            await api.Reset();
-            ApiManager.Instance.SendResult(sourceCommand);
-        }
-
         public void Execute(JSONNode args)
         {
-            var nonBlockingTask = ResetAsync(this);
+            var api = ApiManager.Instance;
+            api.Reset();
+            ApiManager.Instance.SendResult(this);
         }
     }
 }

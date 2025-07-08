@@ -140,9 +140,9 @@ namespace Simulator.Api.Commands
                 zip.Close();
             }
 
-            var resetTask = api.Reset();
-            while (!resetTask.IsCompleted)
-                yield return null;
+            api.Reset();
+            // while (!resetTask.IsCompleted)
+                // yield return null;
             api.CurrentSceneId = map.Id;
             api.CurrentSceneName = map.Name;
             api.CurrentScene = userMapId;

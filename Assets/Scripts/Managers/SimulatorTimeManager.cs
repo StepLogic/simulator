@@ -128,13 +128,13 @@ public class SimulatorTimeManager : IMessageReceiver, IMessageSender
     /// <inheritdoc/>
     public void ReceiveMessage(IPeerManager sender, DistributedMessage distributedMessage)
     {
-        SetUnityTimeScale(distributedMessage.Content.PopFloat());
+        // SetUnityTimeScale(distributedMessage.Content.PopFloat());
     }
 
     /// <inheritdoc/>
     public void UnicastMessage(IPEndPoint endPoint, DistributedMessage distributedMessage)
     {
-        messagesManager?.UnicastMessage(endPoint, distributedMessage);
+        // messagesManager?.UnicastMessage(endPoint, distributedMessage);
     }
 
     /// <inheritdoc/>

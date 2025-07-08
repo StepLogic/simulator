@@ -506,30 +506,49 @@ public class EnvironmentEffectsManager : MonoBehaviour
 
     private void UpdatePhysicalSky()
     {
-        var factor = (Rain + Cloud) / 2f;
-        if (Rain != 0f || Cloud != 0f)
+        try
         {
-            PBS.aerosolDensity.value = Mathf.Lerp(0.01192826f, 0.8f, factor); //darkens the sky using particle density in the atmosphere
+            var factor = (Rain + Cloud) / 2f;
+            if (Rain != 0f || Cloud != 0f)
+            {
+                PBS.aerosolDensity.value = Mathf.Lerp(0.01192826f, 0.8f, factor); //darkens the sky using particle density in the atmosphere
+            }
+            else
+            {
+                PBS.aerosolDensity.value = 0.01192826f;
+            }
         }
-        else
+        catch (Exception e)
         {
-            PBS.aerosolDensity.value = 0.01192826f;
+            // Console.WriteLine(e);
+            // throw;
+            // Debug.Log(e.Message);
         }
+
     }
 
     private void UpdateFog(bool force = false)
     {
-        if (Rain >= 0.15f)
+        try
         {
-            VolumetricFog.maximumHeight.value = Mathf.Lerp(50f, 100f, Fog);
+            if (Rain >= 0.15f)
+            {
+                VolumetricFog.maximumHeight.value = Mathf.Lerp(50f, 100f, Fog);
+            }
+            else
+            {
+                // Debug.Log($"Fog value{Fog}");
+                VolumetricFog.maximumHeight.value = Mathf.Lerp(25f, 50f, Fog);
+            }
+            MaxFog = Fog == 0f ? 5000f : 1000f;
+            VolumetricFog.meanFreePath.value = Mathf.Lerp(MaxFog, 25f, Fog);
+            PrevFog = Fog;
         }
-        else
+        catch (Exception e)
         {
-            VolumetricFog.maximumHeight.value = Mathf.Lerp(25f, 50f, Fog);
+            // Debug.LogError(e);
         }
-        MaxFog = Fog == 0f ? 5000f : 1000f;
-        VolumetricFog.meanFreePath.value = Mathf.Lerp(MaxFog, 25f, Fog);
-        PrevFog = Fog;
+    
     }
 
     private void UpdateClouds(bool force = false)

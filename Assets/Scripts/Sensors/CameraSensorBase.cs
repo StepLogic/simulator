@@ -494,8 +494,7 @@ namespace Simulator.Sensors
         
             // 2. Blit (copy and scale) the original render target content to the new smaller one
             Graphics.Blit(FinalRenderTarget, scaledRT);
-
-            // 3. Set the active render texture to the scaled one for reading
+            
             RenderTexture.active = scaledRT;
             Texture2D tempTex = new Texture2D(width, height, TextureFormat.RGBA32, false);
             // tempTex.LoadRawTextureData(data); // Or populate from RGBA data

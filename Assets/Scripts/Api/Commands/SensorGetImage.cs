@@ -30,9 +30,6 @@ namespace Simulator.Api.Commands
                 var sensorType = sensor.GetType().GetCustomAttribute<SensorType>();
                 var width = args["width"].AsInt;
                 var height = args["height"].AsInt;
-                // var quality = args["quality"].AsInt;
-                // var compression = args["compression"].AsInt;
-
                 if (sensorType.Name == "Color Camera")
                 {
                     var result = (byte[])sensor.GetType().GetMethod("GetImage").Invoke(sensor, new object[] {width,height});
@@ -40,7 +37,7 @@ namespace Simulator.Api.Commands
                 }
                 else if (sensorType.Name == "Segmentation Camera")
                 {
-                    var result = (byte[])sensor.GetType().GetMethod("GetImage").Invoke(sensor, new object[] {});
+                    var result = (byte[])sensor.GetType().GetMethod("GetImage").Invoke(sensor, new object[] {width,height});
                     api.SendRawImageData(result);
                 }
                 else
